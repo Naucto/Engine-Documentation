@@ -39,5 +39,6 @@ examples:
 notes: []
 seeAlso:
   - gfx.draw_region
+  - gfx.sheet
   - map.draw
 since: "1.0"
