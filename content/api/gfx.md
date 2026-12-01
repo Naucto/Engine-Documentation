@@ -39,6 +39,8 @@ Sprites come from the sheet the ART tab edits, by number; the map is drawn with 
 
 {{api:gfx.draw_region}}
 
+{{api:gfx.sheet}}
+
 ## Shapes and pixels
 
 A colour is a palette index from `0` to `15`. **An index outside that range wraps around**: `16` draws as `0`, `-1` as `15`, and `3.7` as `3`. No function checks its colour, so nothing stops the game, and nothing draws a random colour either.

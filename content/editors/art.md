@@ -153,4 +153,4 @@ function _draw()
 end
 ```
 
-Give the numbers names at the top of a tab (`SPRITE_IDLE = 0`) rather than repeating them, and keep the frames of one animation side by side so a loop can step through them. See [[gfx.draw_sprite]] and [[gfx.draw_region]] for every argument.
+Give the numbers names at the top of a tab (`SPRITE_IDLE = 0`) rather than repeating them, and keep the frames of one animation side by side so a loop can step through them. On a sheet after the first, count from [[gfx.sheet]] instead of a number: `gfx.sheet("fighter") + pose` stays right when a sheet before it is resized or removed. See [[gfx.draw_sprite]] and [[gfx.draw_region]] for every argument.
