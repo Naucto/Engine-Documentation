@@ -167,7 +167,7 @@ Each track plays on **voices of its own**, as many as its patterns play notes at
 
 The five voices go to the **SFX** first, as many as their field keeps, then one to each track, then to the tracks that ask for more, in order. A track that gets fewer than it asks for says so in pink, `1 of 2 voices`, and so do its blocks: a note of theirs is cut when they play. Keep fewer voices for the SFX, take a track out, or play fewer notes at once to free one.
 
-While the music plays, [[sound.play_sfx]] sounds on the voices kept for the SFX and never cuts a note of the music. With none kept, a sound effect takes the oldest note of the music, as it does in a music with one track.
+While the music plays, [[sound.play_sfx]] sounds on the voices kept for the SFX, then on the voices no track was given. It never takes a voice a track was given; on a voice no track was given, it cuts a note of the music if it must. With none kept, a sound effect takes the oldest note of the music, as it does in a music with one track.
 
 **M** silences a track and **S** plays it alone, for you only: neither changes the game, and both start over when you pick another music. A track is renamed with a double-click on its name, and its row's actions remove it with its blocks.
 
@@ -193,7 +193,7 @@ end
 
 `"a"` there is the **action**, not the key A: in a new game it is <kbd>X</kbd> or <kbd>Space</kbd> on the keyboard, and the A button of a gamepad (see [input](/learn/api/input#actions)).
 
-A sound effect takes the first free voice of the five. When none is free it takes one from the music, oldest first, so the music keeps playing on the others. While a music that gives the sound effects voices of their own plays, a sound effect uses those and leaves the music alone (see [Tracks and voices](#tracks-and-voices)).
+A sound effect takes the first free voice of the five. When none is free it takes one from the music, oldest first, so the music keeps playing on the others. While a music that gives the sound effects voices of their own plays, a sound effect uses those, then the voices no track was given, and never a voice a track was given (see [Tracks and voices](#tracks-and-voices)).
 
 ## Working together
 
