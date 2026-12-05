@@ -69,7 +69,7 @@ The chip opens the versions popover: one list, **newest first**, where named ver
 
 ### Save a version
 
-The save icon at the head of the popover opens **Save a version**. Autosaves come and go; a name stays until you delete it.
+The save icon at the head of the popover opens **Save a version**. Past the version limit, the oldest autosaves go first, then the oldest named version; each release adds one, named release 1, release 2 and on.
 
 ![Save a version](img/game-save-version.png "Save a version: the name, and how many named versions the game may hold.")
 
