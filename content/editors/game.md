@@ -20,7 +20,7 @@ The cover is the game's picture on the hub, at **320×180**. Grab frame takes th
 
 ### Name, Summary, Description, Tags
 
-The name is 25 characters at most, the summary 50, the description 300 and there are up to 10 tags, typed one at a time with <kbd>Enter</kbd>. The summary is the line under the game on its hub card and what search shows for it: **say what it is, not how it was made**. The description is the long version, and Markdown is fine.
+The name is 25 characters at most, the summary 50, the description 300 and there are up to 10 tags, typed one at a time with <kbd>Enter</kbd>. The summary is the line under the game on its hub card and what search shows for it: **say what it is, not how it was made**. The description is the long version, shown as written.
 
 > [!IMPORTANT]
 > A game needs a name and one line of summary before it can be published. The panel says so with a band until both are there.
@@ -69,7 +69,7 @@ The chip opens the versions popover: one list, **newest first**, where named ver
 
 ### Save a version
 
-The save icon at the head of the popover opens **Save a version**. Autosaves come and go; a name stays until you delete it.
+The save icon at the head of the popover opens **Save a version**. Past the version limit, the oldest autosaves go first, then the oldest named version; each release adds one, named release 1, release 2 and on.
 
 ![Save a version](img/game-save-version.png "Save a version: the name, and how many named versions the game may hold.")
 
