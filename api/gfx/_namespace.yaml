@@ -4,6 +4,7 @@ order:
   - clear
   - draw_sprite
   - draw_region
+  - sheet
   - pixel
   - get_pixel
   - line
