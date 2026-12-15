@@ -128,7 +128,7 @@ Lengthening a pattern with END pushes the blocks that follow it on every timelin
 
 ### Tempo, transport and metronome
 
-BPM, beats per minute, is the pattern's tempo when it plays on its own, from 40 to 240. In a music, the music's tempo is the one that counts.
+BPM, beats per minute, is the pattern's tempo when it plays on its own, from 20 to 240. In a music, the music's tempo is the one that counts.
 
 ![The transport](img/sound-transport.png "The pattern bar: the menu, the trash, Play and Stop, Loop, Metronome and its menu.")
 

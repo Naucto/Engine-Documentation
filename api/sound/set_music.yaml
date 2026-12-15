@@ -12,7 +12,7 @@ description: >-
 
   | --- | --- | --- |
 
-  | `bpm` | Beats a minute, for the whole music | `40` to `240` |
+  | `bpm` | Beats a minute, for the whole music | `20` to `240` |
 
   | `loop` | `true` to go back to the loop's start at its end, `false` to stop at the end | |
 params:

@@ -58,7 +58,7 @@ The **delta** is the time one step stands for, which [[sys.dt]] returns. In Nauc
 
 ## BPM
 
-**BPM**, beats per minute, is a tempo: how many beats go by in a minute, from 40 to 240. A music has its own, which holds for all its patterns; a pattern keeps one for when it plays alone, and a sound effect one of its own. See [SOUND](/learn/editors/sound).
+**BPM**, beats per minute, is a tempo: how many beats go by in a minute, from 20 to 240. A music has its own, which holds for all its patterns; a pattern keeps one for when it plays alone, and a sound effect one of its own. See [SOUND](/learn/editors/sound).
 
 ## Sound effect
 
