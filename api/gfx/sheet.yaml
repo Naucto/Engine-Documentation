@@ -1,0 +1,26 @@
+name: sheet
+description: "The number of the first sprite of a sheet, by the name the ART tab gives it. Numbers run
+  on from one sheet to the next, so a sheet resized or removed moves the numbers of those after it;
+  a number counted from `gfx.sheet` moves with them, even where the code computes it. A name no
+  sheet has, or that two sheets share, is an error that says so. Renaming the sheet means renaming
+  it in the code too."
+params:
+  name: The sheet's name, as its tab in the ART tab shows it. Capitals count.
+returns: The number of the sheet's first sprite.
+examples:
+  - |-
+    local FIGHTER
+
+    function _init()
+      FIGHTER = gfx.sheet("fighter")
+    end
+
+    function _draw()
+      gfx.clear(0)
+      local pose = sys.frame() // 8 % 4
+      gfx.draw_sprite(FIGHTER + pose, 40, 40)
+    end
+notes: []
+seeAlso:
+  - gfx.draw_sprite
+since: "1.0"
