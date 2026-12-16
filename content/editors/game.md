@@ -69,17 +69,17 @@ The chip opens the versions popover: one list, **newest first**, where named ver
 
 ### Save a version
 
-The save icon at the head of the popover opens **Save a version**. Past the version limit, the oldest autosaves go first, then the oldest named version; each release adds one, named release 1, release 2 and on.
+The save icon at the head of the popover opens **Save a version**. Past the version limit, the oldest autosaves go first, then the oldest named version; each release adds one, named `release 1`, `release 2` and on.
 
-![Save a version](img/game-save-version.png "Save a version: the name, and how many named versions the game may hold.")
+![Save a version](img/game-save-version.png "Save a version: the name, and how many versions the game may hold.")
 
-The name is 32 characters at most. The field says `N of M named versions`, the server's own cap. **Reusing a name overwrites that version** with the game as it is now, and does not count against the cap; at the cap, the way to save is to reuse a name or to delete one first.
+The name is 32 characters at most. The field says `N of M versions`: autosaves and named versions together, against the server's one cap. **Reusing a name overwrites that version** with the game as it is now and takes no new room. A new name at the cap makes room, and once a single autosave is left the dialog names the version it may let go.
 
 ## Publish
 
 PUBLISH opens the Publish dialog. Publishing puts the current save on the hub, as the game people play; what you save after that stays yours until you publish again. The dialog lists what a release allows: people can play it from the hub and your profile, like it, and **remix it into a game of their own**, with a line back to yours.
 
-Under that, the same Game size gauge. Over 1 MB the notice says by how much and the button is disabled: everything else still saves, and the game still runs. Before the first release the buttons are Not yet and Publish; once published, Unpublish and Update release. Each release also leaves a version named `published` in the history, so the state people are playing is always something you can go back to.
+Under that, the same Game size gauge. Over 1 MB the notice says by how much and the button is disabled: everything else still saves, and the game still runs. Before the first release the buttons are Not yet and Publish; once published, Unpublish and Update release. Each release that changes the game also leaves a named version, `release 1`, `release 2` and on, holding what went out, so the state people are playing is something you can go back to.
 
 ![The Publish dialog](img/game-publish.png "Publish, before the first release: what a release allows, the size gauge, Not yet and Publish.")
 
