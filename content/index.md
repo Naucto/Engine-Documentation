@@ -29,6 +29,7 @@ A game can be played online by several people: one player hosts, the others join
 - [Getting started](/learn/getting-started) makes a first game in three steps.
 - [Your first game](/learn/tutorials/first-game) is the tutorial to do right after it: a one-screen coin hunt, in ten minutes. [Make it sound](/learn/tutorials/sound) then gives a game its first sound effect and music.
 - [Game loop](/learn/concepts/game-loop) and [Coordinates](/learn/concepts/coordinates) explain how a game runs and where things are drawn.
+- [Connect an AI assistant](/learn/assistant) lets Claude Code, Codex or another MCP client work on your games, with every change left for you to accept.
 - [API reference](/learn/api/index) lists every Lua function, by namespace.
 - [Tutorials](/learn/tutorials/index) build complete games: a platformer, a multiplayer pong, a coin rush, a tag arena.
 - [Debugging](/learn/reference/debugging) and [Limitations](/learn/reference/limitations) are for when something does not work, or cannot.
