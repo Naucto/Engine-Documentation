@@ -94,7 +94,7 @@ A **version** is a snapshot of the whole game in its history. A named one, `v1`,
 
 ## Release
 
-A **release** is the state of the game the hub serves, the one people play. Publish makes the first one from the current save, Update release replaces it, and each leaves a version named `published` in the history. A game needs a name, a one-line summary and less than 1 MB to be released. See [GAME](/learn/editors/game).
+A **release** is the state of the game the hub serves, the one people play. Publish makes the first one from the current save, Update release replaces it, and each leaves a version named `published` in the history. A game needs a name, a one-line summary and at most 1.2 MB as saved to be released. See [GAME](/learn/editors/game).
 
 ## Remix
 
