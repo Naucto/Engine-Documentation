@@ -39,7 +39,7 @@ The pop-out button in the console column's head lifts the screen into a **floati
 
 The header is shared by every tab. From left to right:
 
-- A chip with the game's **name and its newest named version**, or `draft` while none has a name. It opens the versions popover; the game's size appears beside it once it nears the 1 MB ceiling. See [GAME](/learn/editors/game).
+- A chip with the game's **name and its newest named version**, or `draft` while none has a name. It opens the versions popover; the game's size appears beside it once it nears the 1.2 MB ceiling. See [GAME](/learn/editors/game).
 - The avatars of the other people in the work session.
 - **SHARE**, which opens the collaborators dialog.
 - **PUBLISH**. When publishing is not possible the button is greyed and says why on hover: the game is over the size ceiling, or it has no name or no summary yet.

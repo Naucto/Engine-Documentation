@@ -19,9 +19,9 @@ The Naucto API is small on purpose. This page lists what a game cannot exceed an
 | Map | 1 to 256 tiles a side; several maps, numbered from 1 |
 | Sound | 5 voices; a PCM sample of at most 8 KB |
 | Code | 10 million Lua instructions per call; a tab name of at most 24 characters |
-| Publishing | 1 MB for the whole game (code, art, maps, sound); a name and a one-line summary |
+| Publishing | 1.2 MB for the whole game as it is saved (code, art, maps, sound); a name and a one-line summary |
 
-**Nothing in a game is counted, only weighed**: patterns, musics, sound effects, instruments, sheets, maps and code tabs come in any number, and the 1 MB budget is the one ceiling on all of them together. A game can spend it on code and draw little, or on music and code little.
+**Nothing in a game is counted, only weighed**: patterns, musics, sound effects, instruments, sheets, maps and code tabs come in any number, and the 1.2 MB budget is the one ceiling on all of them together, weighed on the saved game as stored. A game can spend it on code and draw little, or on music and code little. It is checked when publishing: a game over it still saves.
 
 Two small ones that bite: only the first sheet's sprite **flags** are read, so [[map.flag]] answers `false` (`0` with no bit) for any sprite of another sheet; and tile `0` is always drawn empty, so sprite `0` never appears on a map.
 
