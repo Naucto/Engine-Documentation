@@ -112,6 +112,8 @@ The roll holds 72 pitches, **C1 to B6**, the highest at the top, with a keyboard
 
 The zoom goes from 50 % to 400 %: the two magnifiers double or halve it, the slider sets it, and the percentage sets it back to 100 %. Patterns and SFX each keep their own.
 
+Notes can also be written without a mouse: **Keyboard** in the bar, or <kbd>Tab</kbd> onto the roll, puts a cursor on it. Left and right move it by the snap, up and down by a semitone, <kbd>Space</kbd> places a note there or deletes the one under it, and <kbd>Shift</kbd> with left or right makes that note longer or shorter. <kbd>+</kbd> or <kbd>-</kbd> zooms, <kbd>K</kbd> hides or shows the panel of keys, <kbd>Esc</kbd> leaves. While the cursor is on, Space writes rather than plays.
+
 The keyboard at the left of the roll plays the selected instrument for as long as a key is held, and a drag across the keys is a **glissando**, a slide through every note on the way. It sounds on the fifth voice, so a pattern playing underneath keeps the others.
 
 The **VOICES** lane under the roll shows the five voices, each lit while it sounds, and the oscilloscope in the bar draws the output.
@@ -217,7 +219,7 @@ The `?` at the end of each bar lists the shortcuts of that window.
 
 | Key | Does |
 | --- | --- |
-| <kbd>Space</kbd> | Play what is in the active window, or pause it |
+| <kbd>Space</kbd> | Play what is in the active window, or pause it; on the roll's keyboard cursor, place or delete a note |
 | <kbd>Ctrl/⌘</kbd>+<kbd>Z</kbd> | Undo |
 | <kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> or <kbd>Ctrl/⌘</kbd>+<kbd>Y</kbd> | Redo |
 | Right click on a note | Delete it |

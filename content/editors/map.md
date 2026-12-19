@@ -54,6 +54,10 @@ Five tools, each with a key. The letters are not those of ART: Select is <kbd>M<
 
 Whatever the tool, the **right button erases**.
 
+### From the keyboard
+
+As in ART, **Keyboard** in the header, or <kbd>Tab</kbd> onto the map, turns on a cursor and a panel of its keys. The cursor starts in the middle of what is on screen and moves a tile at a time; <kbd>Shift</kbd> with an arrow jumps eight. <kbd>Space</kbd> is the mouse button for the tool in hand, so holding it while moving stamps along the way; <kbd>+</kbd> or <kbd>-</kbd> zooms, <kbd>K</kbd> hides or shows the panel, <kbd>Esc</kbd> leaves. Each move is read out with the tile and its sprite.
+
 ## Selection and clipboard
 
 With Select, drag a rectangle of tiles. The transform bar at the top right of the canvas flips it horizontally or vertically and rotates it either way; the keys are <kbd>Shift</kbd>+<kbd>H</kbd>, <kbd>Shift</kbd>+<kbd>V</kbd>, <kbd>]</kbd> and <kbd>[</kbd>. <kbd>Delete</kbd> clears the selected tiles.
