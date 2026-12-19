@@ -70,6 +70,7 @@ The canvas can be drawn on without a mouse. Press **Keyboard** in the header, or
 
 - The arrows move the cursor a pixel at a time; <kbd>Shift</kbd> with an arrow jumps to the start of the next 8 × 8 tile.
 - <kbd>Space</kbd> is the mouse button for the tool in hand: held while the cursor moves, the Pen draws a line, Rect draws its rectangle, Select drags its selection. The tool letters above still change the tool.
+- **<kbd>T</kbd> opens the palette beside the cursor**: the arrows choose the colour, <kbd>Enter</kbd> keeps it and <kbd>Esc</kbd> puts back the one you had, with the cursor where you left it.
 - <kbd>+</kbd> or <kbd>-</kbd> zooms, <kbd>K</kbd> hides or shows the panel, and <kbd>Esc</kbd> gives the focus back to the Keyboard button.
 
 Each move of the cursor is read out by a screen reader, with the colour under it. A click on the canvas goes back to drawing with the mouse.
