@@ -64,6 +64,16 @@ Eight tools, each with a one-letter key. Pick a colour in the PALETTE panel, the
 
 Whatever the tool, the **right button paints colour 0**, which is how you erase: colour 0 is the transparent one when the sprite is drawn.
 
+### From the keyboard
+
+The canvas can be drawn on without a mouse. Press **Keyboard** in the header, or reach the canvas with <kbd>Tab</kbd>, and a cursor appears on it with a panel of its keys in a corner; the panel moves to another corner when the cursor goes under it.
+
+- The arrows move the cursor a pixel at a time; <kbd>Shift</kbd> with an arrow jumps to the start of the next 8 × 8 tile.
+- <kbd>Space</kbd> is the mouse button for the tool in hand: held while the cursor moves, the Pen draws a line, Rect draws its rectangle, Select drags its selection. The tool letters above still change the tool.
+- <kbd>+</kbd> or <kbd>-</kbd> zooms, <kbd>K</kbd> hides or shows the panel, and <kbd>Esc</kbd> gives the focus back to the Keyboard button.
+
+Each move of the cursor is read out by a screen reader, with the colour under it. A click on the canvas goes back to drawing with the mouse.
+
 ## Selection and clipboard
 
 ### Selection
