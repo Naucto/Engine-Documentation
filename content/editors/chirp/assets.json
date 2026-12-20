@@ -1,0 +1,21 @@
+{
+  "sound": {
+    "instruments": [{ "id": "Chip arp", "preset": "Chip arp", "colour": 6 }],
+    "sfx": {
+      "0": {
+        "name": "chirp",
+        "bpm": 240,
+        "stepsPerBeat": 4,
+        "steps": 16,
+        "notes": [
+          { "step": 0, "pitch": "G4", "length": 1, "instrument": "Chip arp" },
+          { "step": 1, "pitch": "B4", "length": 1, "instrument": "Chip arp" },
+          { "step": 2, "pitch": "D5", "length": 1, "instrument": "Chip arp" },
+          { "step": 3, "pitch": "G5", "length": 2, "instrument": "Chip arp" },
+          { "step": 6, "pitch": "D5", "length": 1, "instrument": "Chip arp" },
+          { "step": 7, "pitch": "G5", "length": 3, "instrument": "Chip arp" }
+        ]
+      }
+    }
+  }
+}

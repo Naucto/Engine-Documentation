@@ -193,6 +193,10 @@ end
 
 `"a"` there is the **action**, not the key A: in a new game it is <kbd>X</kbd> or <kbd>Space</kbd> on the keyboard, and the A button of a gamepad (see [input](/learn/api/input#actions)).
 
+The game below plays sound effect 0 when you click its screen and press <kbd>X</kbd>. Move its notes on the roll, or add one, and the **next press plays the new version**. The play button over the roll plays it without the game.
+
+{{try:chirp tabs=sound,code open=sound}}
+
 A sound effect takes the first free voice of the five. When none is free it takes one from the music, oldest first, so the music keeps playing on the others. While a music that gives the sound effects voices of their own plays, a sound effect uses those, then the voices no track was given, and never a voice a track was given (see [Tracks and voices](#tracks-and-voices)).
 
 ## Working together

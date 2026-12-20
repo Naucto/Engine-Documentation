@@ -154,3 +154,7 @@ end
 ```
 
 Give the numbers names at the top of a tab (`SPRITE_IDLE = 0`) rather than repeating them, and keep the frames of one animation side by side so a loop can step through them. On a sheet after the first, count from [[gfx.sheet]] instead of a number: `gfx.sheet("fighter") + pose` stays right when a sheet before it is resized or removed. See [[gfx.draw_sprite]] and [[gfx.draw_region]] for every argument.
+
+The ghost below is four cells, sprites 1, 2, 17 and 18, drawn as one block of 2 × 2. Paint on it and the ghost crossing the screen changes **while it moves**: a game reads the sheet on every frame it draws. Its CODE tab holds the few lines that move it.
+
+{{try:ghost tabs=art,code open=art}}

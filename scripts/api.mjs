@@ -26,6 +26,32 @@ async function* namespaceDirs(dir) {
 }
 
 /**
+ * `{{try:<example> tabs=… open=… autoplay=…}}`: a game a page runs in a mini editor, from a folder
+ * beside it holding its `main.lua` and, for the rest of the game, an `assets.json`.
+ */
+export const TRY_RE = /\{\{try:([\w-]+)((?:\s+[a-z]+=[\w,]+)*)\s*\}\}/g;
+const TRY_TABS = ['code', 'art', 'map', 'sound'];
+/** At most this many on a page: each holds a WebGL context while the page is open. */
+export const TRY_PER_PAGE = 2;
+
+/**
+ * The options of one `{{try:}}` as the mini editor takes them, and what is wrong with them: the
+ * build shows only one with no `problems`, and `validate` lists them.
+ */
+export function tryOptions(options) {
+  const settings = Object.fromEntries([...options.matchAll(/([a-z]+)=([\w,]+)/g)].map(([, key, value]) => [key, value]));
+  const tabs = (settings.tabs ?? 'code').split(',');
+  const problems = [];
+  for (const key of Object.keys(settings))
+    if (!['tabs', 'open', 'autoplay'].includes(key)) problems.push(`sets ${key}, which a mini editor does not take`);
+  for (const tab of tabs) if (!TRY_TABS.includes(tab)) problems.push(`asks for a ${tab} tab; there are ${TRY_TABS.join(', ')}`);
+  if (settings.open && !tabs.includes(settings.open)) problems.push(`opens ${settings.open}, which is not among its tabs`);
+  if (settings.autoplay && !['true', 'false'].includes(settings.autoplay))
+    problems.push(`sets autoplay to ${settings.autoplay}, not true or false`);
+  return { tabs, open: settings.open ?? null, autoplay: settings.autoplay !== 'false', problems };
+}
+
+/**
  * Every namespace, in the shape a single-file manifest had: its own fields, then `functions` and
  * `values` in the order `_namespace.yaml` gives them (`order:` for functions, `values:` for the
  * rest), each entry carrying the `file` it was read from. `dir` is where the entries live, which a
