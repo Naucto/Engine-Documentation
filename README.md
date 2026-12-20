@@ -11,7 +11,7 @@ submodule (`docs/`) and builds it at compile time.
 | `content/**/*.md`                   | Pages. Front-matter: `title`, `slug`, `section`, `order`, `description`, and on API pages `namespace`                    |
 | `content/tutorials/<name>/main.lua` | The complete code of a tutorial, named by the page's `lua:` field: what Copy to new game installs, byte-identical to the last step file |
 | `content/tutorials/<name>/steps/<n>.lua` | The whole game at the end of `## Step n`, for every step that shows code; every lua block of the step is a verbatim run of it, and `docs:shots` plays each one for the frame under the step |
-| `content/tutorials/<name>/assets.json` | The rest of a tutorial's game (sprites as rows of hex colours, flags, map spans), named by the page's `assets:` field and copied along with the code |
+| `content/tutorials/<name>/assets.json` | The rest of a tutorial's game (sprites as rows of hex colours, flags, map spans, and a `sound` library: instruments from a preset or not, patterns, sound effects and musics, notes named like `C4`), named by the page's `assets:` field and copied along with the code |
 | `content/**/img/`                   | The pictures a page shows, next to the page (see below)                                                                  |
 | `api/<ns>/_namespace.yaml`          | A namespace of the console (`gfx`, `map`, `input`, `sound`, `sys`, `net`): its `namespace`, `title`, and the `order:` its functions are listed in, `values:` for the rest |
 | `api/<ns>/<name>.yaml`              | One function or value, named after it (`gfx/fill_rect.yaml`): its prose, and a `picture` relative to the file             |
