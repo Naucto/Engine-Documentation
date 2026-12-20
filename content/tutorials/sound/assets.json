@@ -1,0 +1,60 @@
+{
+  "sound": {
+    "instruments": [
+      { "id": "Square lead", "preset": "Square lead", "colour": 4 },
+      { "id": "Laser", "preset": "Laser", "colour": 11 }
+    ],
+    "patterns": [
+      {
+        "id": "p0",
+        "slot": 0,
+        "name": "pattern 00",
+        "bpm": 120,
+        "notes": [
+          { "step": 0, "pitch": "C4", "length": 2, "instrument": "Square lead", "volume": 0.8 },
+          { "step": 2, "pitch": "E4", "length": 2, "instrument": "Square lead", "volume": 0.8 },
+          { "step": 4, "pitch": "G4", "length": 2, "instrument": "Square lead", "volume": 0.8 },
+          { "step": 6, "pitch": "C5", "length": 2, "instrument": "Square lead", "volume": 0.8 },
+          { "step": 8, "pitch": "G4", "length": 2, "instrument": "Square lead", "volume": 0.8 },
+          { "step": 10, "pitch": "E4", "length": 2, "instrument": "Square lead", "volume": 0.8 },
+          { "step": 12, "pitch": "C4", "length": 2, "instrument": "Square lead", "volume": 0.8 },
+          { "step": 14, "pitch": "G3", "length": 2, "instrument": "Square lead", "volume": 0.8 }
+        ]
+      },
+      {
+        "id": "p1",
+        "slot": 1,
+        "name": "pattern 01",
+        "bpm": 120,
+        "notes": [
+          { "step": 0, "pitch": "A3", "length": 2, "instrument": "Square lead", "volume": 0.8 },
+          { "step": 2, "pitch": "C4", "length": 2, "instrument": "Square lead", "volume": 0.8 },
+          { "step": 4, "pitch": "E4", "length": 2, "instrument": "Square lead", "volume": 0.8 },
+          { "step": 6, "pitch": "A4", "length": 2, "instrument": "Square lead", "volume": 0.8 },
+          { "step": 8, "pitch": "E4", "length": 2, "instrument": "Square lead", "volume": 0.8 },
+          { "step": 10, "pitch": "C4", "length": 2, "instrument": "Square lead", "volume": 0.8 },
+          { "step": 12, "pitch": "A3", "length": 2, "instrument": "Square lead", "volume": 0.8 },
+          { "step": 14, "pitch": "G3", "length": 2, "instrument": "Square lead", "volume": 0.8 }
+        ]
+      }
+    ],
+    "sfx": {
+      "0": {
+        "name": "zap",
+        "bpm": 120,
+        "notes": [
+          { "step": 0, "pitch": "G6", "length": 1, "instrument": "Laser", "volume": 0.8 }
+        ]
+      }
+    },
+    "songs": {
+      "0": {
+        "bpm": 120,
+        "blocks": [
+          { "id": "b0", "pattern": "p0", "start": 0 },
+          { "id": "b1", "pattern": "p1", "start": 1 }
+        ]
+      }
+    }
+  }
+}
