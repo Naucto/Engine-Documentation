@@ -91,7 +91,7 @@ Key names are the browser's `event.key` values, and they are **case-sensitive an
 
 ## The mouse
 
-Positions are in screen pixels, `0` to `319` across and `0` to `179` down, and the camera does not move them. Buttons: **`0` is the left button, `1` the right, `2` the middle.**
+Positions are in screen pixels, `0` to `319` across and `0` to `179` down, and the camera does not move them. Buttons: **`0` is the left button, `1` the right, `2` the middle.** A button reads as held only while the pointer is over the screen, so a click always has a position, and a click shorter than a step still counts for that step.
 
 {{api:input.get_mouse_pos}}
 
@@ -105,9 +105,9 @@ Positions are in screen pixels, `0` to `319` across and `0` to `179` down, and t
 
 ## Capturing the mouse
 
-A game steered by the mouse's movement, a first-person view or a turret, captures it: the pointer is hidden, stays in the screen, and the game reads how far it moved rather than where it is. **The browser grants a capture only in answer to a click or a key**, so a game asks on a click in the screen; a request it refuses waits for the next one.
+A game steered by the mouse's movement, a first-person view or a turret, captures it: the pointer is hidden, stays in the screen, and the game reads how far it moved rather than where it is. **The browser grants a capture only in answer to a click or a key**, so a game asks on a click in the screen; a request it refuses, or one made while the game does not run, waits for the next click.
 
-The player gets the pointer back with <kbd>Esc</kbd>, and so does a game that pauses, stops or fails. Either way the request is dropped and [[input.mouse_captured]] reads `false`, so the game shows how to look again and asks on the next click. While captured, [[input.get_mouse_pos]] stays where the pointer was taken.
+The player gets the pointer back with <kbd>Esc</kbd>, and so does a game that pauses, stops or fails. Either way the request is dropped and [[input.mouse_captured]] reads `false`, so the game shows how to look again and asks on the next click. While captured, [[input.get_mouse_pos]] stays where the pointer was taken, or at the centre of the screen if it was off it.
 
 {{try:look}}
 

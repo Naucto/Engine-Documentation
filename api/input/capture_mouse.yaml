@@ -16,8 +16,8 @@ examples:
     end
 notes:
   - kind: tip
-    text: Ask on a click, as above. Asked in `_init`, the pointer waits for the player's first click
-      in the screen anyway.
+    text: Only a running game takes the pointer. Asked in `_init`, or while the game is paused, the
+      capture waits for the first click in the screen once the game runs.
 seeAlso:
   - input.mouse_captured
   - input.get_mouse_delta

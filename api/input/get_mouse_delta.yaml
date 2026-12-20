@@ -1,7 +1,8 @@
 name: get_mouse_delta
 description: "How far the mouse moved during the last step, in screen pixels: right and down are
   positive. It counts while the pointer is captured, where the position stands still, and while it
-  is free over the screen. A movement smaller than a pixel is kept and added to the next step, so a
+  is free over the screen, but only while the game runs: a paused game is not handed what moved in
+  between. A movement smaller than a pixel is kept and added to the next step, so a
   slow hand is not lost."
 returns: dx, dy in screen pixels, `0, 0` when the mouse did not move.
 examples:
