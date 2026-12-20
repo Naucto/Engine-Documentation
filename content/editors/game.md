@@ -14,19 +14,27 @@ The GAME tab is what the game is, what it looks like on a shelf and what plays i
 
 ## Details
 
-The cover and the clip are two blocks of one shape, and both are taken from **the game running in the sidebar**. The words the game is listed under stand beside them.
+The cover and the clip are two blocks of **the shape of a disk's label**, 5:4, and each shows only what a shelf will show. The words the game is listed under stand beside them.
 
 ### Cover
 
-The cover is the game's picture everywhere it is listed, at **320 × 180**. Grab frame takes the frame that is on screen in the sidebar right now, so the game has to have run; Upload takes an image file, and you can also drop one on the cover.
+The cover is the game's picture everywhere it is listed, stored at **450 × 360**. Grab frame takes the frame that is on screen in the sidebar right now, so the game has to have run. Upload takes a PNG, a JPEG, a GIF or a WebP, and you can also drop one on the cover.
+
+Either one opens Frame the cover: the whole picture, the 5:4 window that is kept drawn over it, and the disk beside it showing the result. **Drag the window to choose what is kept**, or move it with the arrow keys, ten pixels at a time with <kbd>Shift</kbd>. The strip at its foot is dithered: a shelf lays the author and the counts over it. Centre puts the window back in the middle, and Save cover keeps it.
+
+![Framing the cover](img/game-frame.png "Frame the cover: a grab of the game with the window moved to its left edge, the strip the author's band covers dithered, and the disk showing the cut.")
+
+A grab is cut at twice the game's pixels, so **every pixel stays a hard square**. Only the cut is kept: to frame the cover again, grab or upload it again. A file that is not one of the four formats is turned down under the block, and so is a cover the server does not take.
 
 ### Clip
 
-Record captures the running game as it is drawn: 320 × 180, no sound, **25 seconds at most**. Stop ends it early, and what was captured so far is the clip. While it records, the sidebar's screen is framed in red with the count, and the block shows the same picture with the time left.
+Record captures the running game as it is drawn, framed like the cover: 450 × 360, no sound, **25 seconds at most**. While it records, the block shows the whole screen with the window on it, and the window can be dragged while it runs. Stop ends it early, and what was captured so far is the clip. The sidebar's screen is framed in red with the count meanwhile.
 
-![The clip while it records](img/game-clip.png "A clip two seconds in: REC and the count on the sidebar's screen, the same picture in the Clip block with Stop and the time left.")
+![The clip while it records](img/game-clip.png "A clip two seconds in: REC and the count on the sidebar's screen, the whole screen in the Clip block with the window that is kept, Stop and the time left.")
 
-The clip then plays in a loop in the block, with its length. Record again replaces it and Delete removes it, after asking. On the hub it plays over the cover of a disk that is reached.
+Import brings a WebM or an MP4 video in instead, and so does a video dropped on the block. It opens Frame the clip, the same as the cover's. A video longer than 25 seconds also offers **Starts at, where the 25 seconds kept begin**. Frame and save then plays the video through once, unseen, to make the clip, so it takes as long as the stretch it keeps: the block shows Framing with how far it is. A video this browser cannot read is turned down under the block.
+
+The clip then plays in a loop in the block, with its length. Record or Import again replaces it and Delete removes it, after asking. On the hub it plays over the cover of a disk that is reached.
 
 > [!IMPORTANT]
 > Only a running game can be recorded. Pausing it, or an error that halts it, **ends the recording there**; a game that is idle, paused or halted says so under the block instead of recording.
