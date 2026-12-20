@@ -172,7 +172,7 @@ The chip at the left of the header names the game and its **newest named version
 
 ![The versions popover](img/game-versions.png "The versions popover: named versions and autosaves in one list, the count, and the size gauge.")
 
-The chip opens the versions popover: one list, **newest first**, where named versions (`v1`, `v2`, numbered from the oldest) and autosaves are mixed. The top row is the game as it is, marked Current until someone edits again. Every other row can be restored, with the arrow, or deleted, with the trash. A restore enters the shared document like any edit, so everyone in the session gets it at once. Under the list, `N named · M autosaves`; under that, the Game size gauge: the saved game as stored, split by what it holds (Sprites, Music, Map, Code), against the 4 MB ceiling.
+The chip opens the versions popover: one list, **newest first**, where named versions (`v1`, `v2`, numbered from the oldest) and autosaves are mixed. The top row is the game as it is, marked Current until someone edits again. Every other row can be restored, with the arrow, or deleted, with the trash. A restore enters the shared document like any edit, so everyone in the session gets it at once. Under the list, `N named · M autosaves`; under that, the Game size gauge: what the game holds, split into Sprites, Music, Map and Code, against the 1 MB ceiling.
 
 ### Save a version
 
@@ -186,7 +186,7 @@ The name is 32 characters at most. The field says `N of M named versions`, the s
 
 PUBLISH opens the Publish dialog. Publishing puts the current save on the hub, as the game people play; what you save after that stays yours until you publish again. The dialog lists what a release allows: people can play it from the hub and your profile, like it, and **remix it into a game of their own**, with a line back to yours.
 
-Under that, the same Game size gauge. The ceiling is **4 MB of the saved game as stored**, the whole document the gauge weighs, and it is checked when publishing: over it the notice says by how much and the button is disabled, while everything else still saves and the game still runs. Before the first release the buttons are Not yet and Publish; once published, Unpublish and Update release. Each release also leaves a version named `published` in the history, so the state people are playing is always something you can go back to.
+Under that, the same Game size gauge. The ceiling is **1 MB of what the game holds** (code, art, maps, sound), and it is checked when publishing: over it the notice says by how much and the button is disabled, while everything else still saves and the game still runs. The file a game is saved in can also outgrow what the server publishes while the game is within its 1 MB: art takes far more room there than in the game, painting over it adds more, and deleting a sheet you no longer use brings it back down. The dialog then says so and blocks publishing the same way. Before the first release the buttons are Not yet and Publish; once published, Unpublish and Update release. Each release also leaves a version named `published` in the history, so the state people are playing is always something you can go back to.
 
 ![The Publish dialog](img/game-publish.png "Publish, before the first release: what a release allows, the size gauge, Not yet and Publish.")
 
