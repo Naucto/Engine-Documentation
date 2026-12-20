@@ -100,7 +100,7 @@ Points that deserve care:
 
 ## Opened on a session
 
-A player does not always arrive through your menu. The hub's Join, a friend's open slot and an invitation all open the game's page **on a session**: the page names it above the screen, and [[net.invite]] hands it to the game as a table with its `title`, its `host`, `players` and `max_players`, or `nil` when the game was opened on its own.
+A player does not always arrive through your menu. The hub's Join, a friend's open slot and an invitation all open the game's page **on a session**: the page starts the game once it knows the session, and [[net.invite]] hands it to the game as a table with its `title`, its `host`, `players` and `max_players`, or `nil` when the game was opened on its own.
 
 Check it in `_init`, and join at once instead of showing the menu. `net.join` then enters that session without its dialog:
 
