@@ -299,6 +299,35 @@ async function checkScenes() {
   }
 }
 
+/**
+ * The games a page runs, `{{try:<example> tabs=… open=… autoplay=…}}`: a folder beside the page
+ * with its `main.lua` and, if it holds more than code, an `assets.json` that parses. The tabs are
+ * among the four the mini editor has, and the one it opens on is one of them.
+ */
+const TRY_TABS = ['code', 'art', 'map', 'sound'];
+async function checkExamples(file, body) {
+  for (const [whole, name, options] of body.matchAll(/\{\{try:([\w-]+)((?:\s+[a-z]+=[\w,]+)*)\s*\}\}/g)) {
+    const dir = resolve(dirname(file), name);
+    if (!(await exists(resolve(dir, 'main.lua')))) errors.push(`${file}: ${whole} has no ${name}/main.lua`);
+    if (await exists(resolve(dir, 'assets.json'))) {
+      try {
+        JSON.parse(await readFile(resolve(dir, 'assets.json'), 'utf8'));
+      } catch (e) {
+        errors.push(`${file}: ${name}/assets.json does not parse: ${e.message}`);
+      }
+    }
+    const settings = Object.fromEntries([...options.matchAll(/([a-z]+)=([\w,]+)/g)].map(([, key, value]) => [key, value]));
+    const tabs = (settings.tabs ?? 'code').split(',');
+    for (const key of Object.keys(settings))
+      if (!['tabs', 'open', 'autoplay'].includes(key)) errors.push(`${file}: ${whole} sets ${key}, which a mini editor does not take`);
+    for (const tab of tabs) if (!TRY_TABS.includes(tab)) errors.push(`${file}: ${whole} asks for a ${tab} tab; there are ${TRY_TABS.join(', ')}`);
+    if (settings.open && !tabs.includes(settings.open)) errors.push(`${file}: ${whole} opens ${settings.open}, which is not among its tabs`);
+    if (settings.autoplay && !['true', 'false'].includes(settings.autoplay)) errors.push(`${file}: ${whole} sets autoplay to ${settings.autoplay}, not true or false`);
+  }
+  for (const [whole] of body.matchAll(/\{\{try:[^}]*\}\}/g))
+    if (!/^\{\{try:[\w-]+(?:\s+[a-z]+=[\w,]+)*\s*\}\}$/.test(whole)) errors.push(`${file}: ${whole} is not written as {{try:<example> key=value}}`);
+}
+
 await checkScenes();
 
 for (const { file, body, offset, meta } of pages) {
@@ -325,6 +354,7 @@ for (const { file, body, offset, meta } of pages) {
   for (const [, ref] of body.matchAll(/\[\[([a-z][a-z0-9]*\.[a-z_][a-z0-9_]*)\]\]/g)) if (!known.has(ref)) errors.push(`${file}: unknown api ref [[${ref}]]`);
   for (const [, ref] of body.matchAll(/\{\{api:([a-z_][a-z0-9_]*(?:\.[a-z_][a-z0-9_]*)?)\}\}/g)) if (!known.has(ref)) errors.push(`${file}: unknown api card {{api:${ref}}}`);
   for (const [, target] of body.matchAll(/\]\(\/learn\/([^)#]+)/g)) if (!slugs.has(target)) errors.push(`${file}: broken link /learn/${target}`);
+  await checkExamples(file, body);
 }
 
 for (const dir of ['content', 'api'])

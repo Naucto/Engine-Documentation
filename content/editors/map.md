@@ -103,6 +103,10 @@ function _draw()
 end
 ```
 
+The level below is a map wider than the screen, scrolled by its camera. Stamp a tile on it, or erase one, and the change shows **the next time it scrolls past**: a running game draws the map as the MAP tab holds it.
+
+{{try:hills tabs=map,code open=map}}
+
 ### Collision
 
 The engine has no collision helpers. What it has is the map and the flags: mark the solid sprites with bit 0 in ART, then ask the map what is under a point. Tile coordinates are pixel coordinates divided by 8. Flags are read on the first sheet only, so a tile stamped from a second sheet has none, and `solid_at` below treats it as empty.

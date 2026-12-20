@@ -12,6 +12,12 @@ The CODE tab is where you write the Lua of your game. The editor takes the middl
 
 ![The CODE tab](img/code.png "The CODE tab of a new game after one ▶: the tab strip and the editor in the middle, the running screen at the top right with the transport under it, and the Console showing the game's greeting.")
 
+## Try it
+
+Change `rings` or `width` in the example below. With the **Auto** switch on, the game starts again once you stop typing, and the line under its screen says how many rings it drew. Reset puts the example back as this page wrote it.
+
+{{try:rings}}
+
 ## The editor
 
 The editor is set up for Lua. Brackets and quotes close themselves, the matching bracket lights up, every other occurrence of the selected word is highlighted, and <kbd>Tab</kbd> indents by **two spaces**. The status bar at the foot reads `LN 12 · COL 4`, then `SPACES 2`.

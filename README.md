@@ -12,6 +12,7 @@ submodule (`docs/`) and builds it at compile time.
 | `content/tutorials/<name>/main.lua` | The complete code of a tutorial, named by the page's `lua:` field: what Copy to new game installs, byte-identical to the last step file |
 | `content/tutorials/<name>/steps/<n>.lua` | The whole game at the end of `## Step n`, for every step that shows code; every lua block of the step is a verbatim run of it, and `docs:shots` plays each one for the frame under the step |
 | `content/tutorials/<name>/assets.json` | The rest of a tutorial's game (sprites as rows of hex colours, flags, map spans, and a `sound` library: instruments from a preset or not, patterns, sound effects and musics, notes named like `C4`), named by the page's `assets:` field and copied along with the code |
+| `content/**/<example>/main.lua`     | A game a page runs in a mini editor with `{{try:<example>}}`, in a folder beside the page; an `assets.json` beside it, written as a tutorial's, holds the rest of its game |
 | `content/**/img/`                   | The pictures a page shows, next to the page (see below)                                                                  |
 | `api/<ns>/_namespace.yaml`          | A namespace of the console (`gfx`, `map`, `input`, `sound`, `sys`, `net`): its `namespace`, `title`, and the `order:` its functions are listed in, `values:` for the rest |
 | `api/<ns>/<name>.yaml`              | One function or value, named after it (`gfx/fill_rect.yaml`): its prose, and a `picture` relative to the file             |
@@ -24,6 +25,14 @@ Pages reference API entries with `[[gfx.draw_sprite]]` and embed a function card
 `{{api:gfx.draw_sprite}}`. Callouts use GitHub syntax (`> [!NOTE]`, `> [!TIP]`, `> [!WARNING]`,
 `> [!IMPORTANT]`). A fenced block with no language that is drawn as box art (`+--+`, `|`, `->`) is
 rendered as a diagram.
+
+A page runs a small game with `{{try:<example>}}` on a line of its own: a mini editor with the
+game's screen and its output beside the tabs it asks for, where the reader changes the example and
+Reset puts it back. `tabs=code,art,map,sound` chooses the tabs, any of the four and `code` alone
+when left out, `open=art` the one shown first, and `autoplay=false` keeps the game from starting
+when it is scrolled to. The example runs with no network. In the editor's DOC pane, which never
+runs a second game, it shows as its code. Keep an example short and about the page it sits on: it
+is there to be changed.
 
 The running text is set one shade down; what a reader has to keep goes in `**bold**` and comes back
 up to full ink, at most one bold per paragraph. Every page opens with one or two sentences that say
