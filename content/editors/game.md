@@ -190,4 +190,4 @@ SHARE opens the collaborators dialog. Collaborators can edit everything in real 
 
 ![The Share dialog](img/game-share.png "Share: who the game belongs to, and inviting someone by name.")
 
-The list is everyone the game belongs to, with CREATOR on the creator's row and a dot on the people who are connected right now. **Only the creator can add or remove collaborators**: for them, `Invite someone by name…` searches by username and Remove takes someone off; everyone else sees the list and the sentence that says so.
+The list is everyone the game belongs to, with CREATOR on the creator's row. Someone connected right now wears a tag in their colour that names the tab they are on, GAME here; a long list scrolls inside its frame. **Only the creator can add or remove collaborators**: for them, `Invite someone by name…` searches by username and Remove takes someone off; everyone else sees the list and the sentence that says so.
