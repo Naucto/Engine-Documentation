@@ -48,7 +48,7 @@ DEBUG is folded until you open it. **Spawn a second client** opens a second copy
 
 Since the rig is on NET and the console column is on CODE, **pop the viewer out** before you come here, or your own game pauses while you are on this tab and the host with it; and turn Auto off, since an edit reruns the game and a rerun ends the session.
 
-Latency, 0 to 400 ms, and Loss, 0 to 30 %, are applied to that client's outgoing traffic, not to yours. They are live while the rig is open.
+Latency, 0 to 400 ms, and Loss, 0 to 30 %, are applied to that client's outgoing traffic, not to yours. They are live while the rig is open. **A lost message is late, never gone**: as on a real connection, it is sent again and arrives a round trip later, and the messages sent after it wait for it, so they still arrive in order.
 
 > [!NOTE]
 > The second client runs on your account but plays under an id of its own, so [[net.id]] answers a different number in each client. PLAYERS lists it as **you (test client)**, and a game that keys its players by id treats it as a second player.
