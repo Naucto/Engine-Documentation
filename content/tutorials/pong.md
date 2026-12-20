@@ -428,6 +428,10 @@ end
 
 {{svg:img/pong-roles.svg}}
 
+The finished game runs below as two players, one hosting and one joined, on a line held in the page. Click a screen to take its paddle with the arrow keys. Raise the latency in **NET** and watch the second player's copy of `net.state` fall behind the host's, until its paddle misses a ball it saw too late.
+
+{{try:pong net=true bot=pong}}
+
 ## Extending the example
 
 - Rematch: on the "over" screen, let the host reset the score and ball instead of leaving.

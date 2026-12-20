@@ -300,14 +300,15 @@ async function checkScenes() {
 }
 
 /**
- * The games a page runs, `{{try:<example> tabs=… open=… autoplay=…}}`: a folder beside the page
+ * The games a page runs, `{{try:<example> tabs=… open=… autoplay=… net=… bot=…}}`: a folder beside the page
  * with its `main.lua` and, if it holds more than code, an `assets.json` that parses, options the
  * mini editor takes, and no more of them on a page than a browser has WebGL contexts to spare.
  */
 async function checkExamples(file, body) {
   const examples = [...body.matchAll(TRY_RE)];
-  if (examples.length > TRY_PER_PAGE)
-    errors.push(`${file}: runs ${examples.length} examples; a page runs at most ${TRY_PER_PAGE}, each holding a WebGL context`);
+  const screens = examples.reduce((count, [, , options]) => count + (tryOptions(options).net ? 2 : 1), 0);
+  if (screens > TRY_PER_PAGE)
+    errors.push(`${file}: runs ${screens} game screens; a page runs at most ${TRY_PER_PAGE}, each holding a WebGL context, two for net=true`);
   for (const [whole, name, options] of examples) {
     const dir = resolve(dirname(file), name);
     if (!(await exists(resolve(dir, 'main.lua')))) errors.push(`${file}: ${whole} has no ${name}/main.lua`);
@@ -321,7 +322,7 @@ async function checkExamples(file, body) {
     for (const problem of tryOptions(options).problems) errors.push(`${file}: ${whole} ${problem}`);
   }
   for (const [whole] of body.matchAll(/\{\{try:[^}]*\}\}/g))
-    if (!/^\{\{try:[\w-]+(?:\s+[a-z]+=[\w,]+)*\s*\}\}$/.test(whole)) errors.push(`${file}: ${whole} is not written as {{try:<example> key=value}}`);
+    if (!/^\{\{try:[\w-]+(?:\s+[a-z]+=[\w,-]+)*\s*\}\}$/.test(whole)) errors.push(`${file}: ${whole} is not written as {{try:<example> key=value}}`);
 }
 
 await checkScenes();

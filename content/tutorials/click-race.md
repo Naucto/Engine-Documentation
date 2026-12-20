@@ -418,6 +418,10 @@ end
 
 {{svg:img/click-race-roles.svg}}
 
+The finished race runs below as two players on a line held in the page. Click a screen to steer that square with the arrow keys. Raise the loss in **NET**: a coin both players reach still goes to one of them, because the lock is granted by the host, whatever the line drops on the way.
+
+{{try:click-race net=true bot=coin-rush}}
+
 ## Extending the example
 
 - Bonus coins: store a `value` on each coin and add it to the score.
