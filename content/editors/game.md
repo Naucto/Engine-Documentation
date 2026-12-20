@@ -162,7 +162,7 @@ Where the game comes from: Forked from, with the parent and its creator, and Rem
 
 ### Export and Delete
 
-Export downloads the whole game as one file, `<name>.ncto`, the same bytes a saved version holds. There is no import in the editor: the file is a backup you keep, or something to inspect.
+Export downloads the whole game as one file, `<name>.ncto`, the same bytes a saved version holds. On My games, **Import** beside New game brings such a file back as a new draft, named as the game is; the editor itself imports nothing.
 
 Delete is the creator's only. It asks, **Delete this game?**, then the game and everything in it goes, and it cannot be undone.
 
