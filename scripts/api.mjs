@@ -34,7 +34,7 @@ async function* namespaceDirs(dir) {
 export const TRY_RE = /\{\{try:([\w-]+)((?:\s+[a-z]+=[\w,-]+)*)\s*\}\}/g;
 const TRY_TABS = ['code', 'art', 'map', 'sound'];
 /** What plays the players a reader leaves alone, by the tutorial it knows (the app holds them). */
-const TRY_BOTS = ['pong', 'tag', 'coin-rush'];
+export const TRY_BOTS = ['pong', 'tag', 'coin-rush'];
 /** At most this many game screens on a page, an example with `net` counting two: each holds a WebGL context while the page is open. */
 export const TRY_PER_PAGE = 2;
 

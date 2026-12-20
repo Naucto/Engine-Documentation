@@ -63,3 +63,5 @@ export function withEngine(
   namespaces: ApiNamespace[],
   engine: readonly EngineMember[],
 ): { namespaces: ApiNamespace[]; problems: string[] };
+/** The bots a `{{try: net=true bot=…}}` may name: the app holds one under each. */
+export const TRY_BOTS: readonly string[];
