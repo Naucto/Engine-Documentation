@@ -1,0 +1,18 @@
+name: get_mouse_delta
+description: "How far the mouse moved during the last step, in screen pixels: right and down are
+  positive. It counts while the pointer is captured, where the position stands still, and while it
+  is free over the screen. A movement smaller than a pixel is kept and added to the next step, so a
+  slow hand is not lost."
+returns: dx, dy in screen pixels, `0, 0` when the mouse did not move.
+examples:
+  - |-
+    local yaw = 0
+    function _update()
+      local dx = input.get_mouse_delta()
+      yaw = yaw + dx * 0.01
+    end
+notes: []
+seeAlso:
+  - input.capture_mouse
+  - input.get_mouse_pos
+since: "2.0"

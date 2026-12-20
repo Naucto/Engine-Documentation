@@ -1,0 +1,14 @@
+name: mouse_captured
+description: True while the screen holds the pointer. It turns true a step after the browser grants
+  [[input.capture_mouse]], and false when the player presses <kbd>Esc</kbd> or the game lets go. A
+  game with no screen, such as one run by the assistant, never holds it.
+returns: True while captured.
+examples:
+  - |-
+    function _draw()
+      if not input.mouse_captured() then gfx.print("CLICK TO PLAY", 134, 86) end
+    end
+notes: []
+seeAlso:
+  - input.capture_mouse
+since: "2.0"

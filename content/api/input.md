@@ -3,7 +3,7 @@ title: Input
 slug: api/input
 section: api
 order: 3
-description: The input functions read the game's own actions, raw keyboard keys and the mouse, for up to four players on keyboard, gamepads and the on-screen pad.
+description: The input functions read the game's own actions, raw keyboard keys and the mouse, captured or not, for up to four players on keyboard, gamepads and the on-screen pad.
 namespace: input
 ---
 
@@ -98,3 +98,21 @@ Positions are in screen pixels, `0` to `319` across and `0` to `179` down, and t
 {{api:input.mouse_pressed}}
 
 {{api:input.mouse_down}}
+
+{{api:input.mouse_up}}
+
+{{api:input.mouse_wheel}}
+
+## Capturing the mouse
+
+A game steered by the mouse's movement, a first-person view or a turret, captures it: the pointer is hidden, stays in the screen, and the game reads how far it moved rather than where it is. **The browser grants a capture only in answer to a click or a key**, so a game asks on a click in the screen; a request it refuses waits for the next one.
+
+The player gets the pointer back with <kbd>Esc</kbd>, and so does a game that pauses, stops or fails. Either way the request is dropped and [[input.mouse_captured]] reads `false`, so the game shows how to look again and asks on the next click. While captured, [[input.get_mouse_pos]] stays where the pointer was taken.
+
+{{try:look}}
+
+{{api:input.capture_mouse}}
+
+{{api:input.mouse_captured}}
+
+{{api:input.get_mouse_delta}}
