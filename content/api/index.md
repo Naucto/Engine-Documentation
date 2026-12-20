@@ -60,9 +60,14 @@ The functions live in six tables, `gfx`, `map`, `input`, `sound`, `sys` and `net
 | [[input.released]] | True on the step an action was released |
 | [[input.key_pressed]] | True while a keyboard key (event.key name) is held |
 | [[input.key_down]] | True on the step a key went down |
-| [[input.get_mouse_pos]] | Mouse x, y in screen pixels (nil when outside) |
+| [[input.get_mouse_pos]] | Mouse x, y in screen pixels (nil when outside; kept still while captured) |
 | [[input.mouse_pressed]] | True while a mouse button is held |
 | [[input.mouse_down]] | True on the step a mouse button was pressed |
+| [[input.mouse_up]] | True on the step a mouse button was released |
+| [[input.get_mouse_delta]] | How far the mouse moved during the last step, dx, dy in screen pixels |
+| [[input.mouse_wheel]] | Wheel steps of the last step: up positive, down negative |
+| [[input.capture_mouse]] | Hide the pointer and keep it in the screen, or let it go with false |
+| [[input.mouse_captured]] | True while the screen holds the pointer |
 | [[input.players]] | Number of connected players (keyboard counts as one) |
 
 `key_pressed` and `mouse_pressed` mean **held**, whatever their names say; the edges are `key_down` and `mouse_down`, as `pressed` is for an action.

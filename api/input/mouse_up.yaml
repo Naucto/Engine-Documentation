@@ -1,0 +1,21 @@
+name: mouse_up
+description: True only on the step a mouse button was let go. `0` is the left button, `1` the
+  right, `2` the middle.
+params:
+  button: Button `0` (left), `1` (right) or `2` (middle); left out, `0`.
+returns: True on the release step.
+examples:
+  - |-
+    local charge = 0
+    function _update()
+      if input.mouse_pressed() then charge = math.min(charge + 1, 60) end
+      if input.mouse_up() then
+        print("thrown at " .. charge)
+        charge = 0
+      end
+    end
+notes: []
+seeAlso:
+  - input.mouse_down
+  - input.mouse_pressed
+since: "2.0"

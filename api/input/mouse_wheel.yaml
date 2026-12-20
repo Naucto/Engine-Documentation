@@ -1,0 +1,16 @@
+name: mouse_wheel
+description: "The wheel steps of the last step: positive turned up, away from the player, negative
+  turned down. A notch is one step, and a touchpad's small movements add up to one. The wheel is
+  the game's once the player has clicked into the screen, as the keys are; before that it scrolls
+  the page."
+returns: A whole number of steps, `0` when the wheel did not turn.
+examples:
+  - |-
+    local zoom = 1
+    function _update()
+      zoom = math.max(1, math.min(4, zoom + input.mouse_wheel()))
+    end
+notes: []
+seeAlso:
+  - input.get_mouse_delta
+since: "2.0"

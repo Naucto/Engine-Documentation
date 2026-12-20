@@ -1,6 +1,9 @@
 name: get_mouse_pos
 description: "Mouse position in screen pixels, or `nil` when the pointer is outside the screen. The
-  camera does not apply: to aim at the world, add the camera offset you keep in a variable."
+  camera does not apply: to aim at the world, add the camera offset you keep in a variable. While
+  the pointer is captured, the position stays where it was taken, or at the centre of the screen
+  if it was off it, and only [[input.get_mouse_delta]] moves. A button reads as held only while
+  the position is not `nil`."
 returns: x, y in screen pixels, or nil.
 examples:
   - |-
