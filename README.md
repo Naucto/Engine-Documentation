@@ -30,11 +30,16 @@ A page runs a small game with `{{try:<example>}}` on a line of its own: a mini e
 game's screen and its output beside the tabs it asks for, where the reader changes the example and
 Reset puts it back. `tabs=code,art,map,sound` chooses the tabs, any of the four and `code` alone
 when left out, `open=art` the one shown first, and `autoplay=false` keeps the game from starting
-when it is scrolled to. The example runs with no network. In the editor's DOC pane, which never runs
-a second game, it shows as its code under a link to its page in Learn. Keep an example short and
-about the page it sits on: it is there to be changed. A page runs two at most, which `validate`
-holds it to: each holds a WebGL context for as long as the page is open, and a browser keeps only
-about sixteen at once.
+when it is scrolled to. The example runs with no network. With `net=true` it runs twice instead,
+as two players in one session over a line held in the page, on two screens beside the tabs `code`
+and `net`, where the reader sets the line's latency and losses and reads `net.state` on both sides.
+The example hosts on H and joins on J from its menu, as the multiplayer tutorials do, and the widget
+presses them for the reader. `bot=pong` (or `tag`, `coin-rush`) plays the screens the reader has not
+clicked. In the editor's DOC pane, which never runs a second game, an example shows as its code under
+a link to its page in Learn. Keep an example short and about the page it sits on: it is there to be
+changed. A page runs two game screens at most, an example with `net=true` counting two, which
+`validate` holds it to: each holds a WebGL context for as long as the page is open, and a browser
+keeps only about sixteen at once.
 
 The running text is set one shade down; what a reader has to keep goes in `**bold**` and comes back
 up to full ink, at most one bold per paragraph. Every page opens with one or two sentences that say

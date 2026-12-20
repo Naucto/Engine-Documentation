@@ -368,6 +368,10 @@ Like Coin Rush, Tag keys players by [[net.id]], and the second client of the NET
 
 {{svg:img/tag-roles.svg}}
 
+The finished arena runs below with two of its four seats taken, on a line held in the page. Click a screen to move that square with the arrow keys and Space to taunt. In **NET**, watch `it` change hands in both copies of `net.state` once the host has refereed the tag.
+
+{{try:tag net=true bot=tag}}
+
 ## Extending the example
 
 - Freeze tag: tagged players stop moving until a teammate touches them; store a `frozen` flag per player, written by the host.
