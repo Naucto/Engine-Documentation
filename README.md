@@ -32,7 +32,8 @@ Reset puts it back. `tabs=code,art,map,sound` chooses the tabs, any of the four 
 when left out, `open=art` the one shown first, and `autoplay=false` keeps the game from starting
 when it is scrolled to. The example runs with no network. In the editor's DOC pane, which never
 runs a second game, it shows as its code. Keep an example short and about the page it sits on: it
-is there to be changed.
+is there to be changed. Keep them few on a page, one or two: each holds a WebGL context for as long
+as the page is open, and a browser keeps only about sixteen at once.
 
 The running text is set one shade down; what a reader has to keep goes in `**bold**` and comes back
 up to full ink, at most one bold per paragraph. Every page opens with one or two sentences that say
