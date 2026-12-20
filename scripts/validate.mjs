@@ -5,7 +5,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 
 import { parse } from 'yaml';
 
-import { engineApiPath, fullName, loadApi, readEngineApi, withEngine } from './api.mjs';
+import { engineApiPath, fullName, loadApi, readEngineApi, TRY_PER_PAGE, TRY_RE, tryOptions, withEngine } from './api.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const errors = [];
@@ -301,12 +301,14 @@ async function checkScenes() {
 
 /**
  * The games a page runs, `{{try:<example> tabs=… open=… autoplay=…}}`: a folder beside the page
- * with its `main.lua` and, if it holds more than code, an `assets.json` that parses. The tabs are
- * among the four the mini editor has, and the one it opens on is one of them.
+ * with its `main.lua` and, if it holds more than code, an `assets.json` that parses, options the
+ * mini editor takes, and no more of them on a page than a browser has WebGL contexts to spare.
  */
-const TRY_TABS = ['code', 'art', 'map', 'sound'];
 async function checkExamples(file, body) {
-  for (const [whole, name, options] of body.matchAll(/\{\{try:([\w-]+)((?:\s+[a-z]+=[\w,]+)*)\s*\}\}/g)) {
+  const examples = [...body.matchAll(TRY_RE)];
+  if (examples.length > TRY_PER_PAGE)
+    errors.push(`${file}: runs ${examples.length} examples; a page runs at most ${TRY_PER_PAGE}, each holding a WebGL context`);
+  for (const [whole, name, options] of examples) {
     const dir = resolve(dirname(file), name);
     if (!(await exists(resolve(dir, 'main.lua')))) errors.push(`${file}: ${whole} has no ${name}/main.lua`);
     if (await exists(resolve(dir, 'assets.json'))) {
@@ -316,13 +318,7 @@ async function checkExamples(file, body) {
         errors.push(`${file}: ${name}/assets.json does not parse: ${e.message}`);
       }
     }
-    const settings = Object.fromEntries([...options.matchAll(/([a-z]+)=([\w,]+)/g)].map(([, key, value]) => [key, value]));
-    const tabs = (settings.tabs ?? 'code').split(',');
-    for (const key of Object.keys(settings))
-      if (!['tabs', 'open', 'autoplay'].includes(key)) errors.push(`${file}: ${whole} sets ${key}, which a mini editor does not take`);
-    for (const tab of tabs) if (!TRY_TABS.includes(tab)) errors.push(`${file}: ${whole} asks for a ${tab} tab; there are ${TRY_TABS.join(', ')}`);
-    if (settings.open && !tabs.includes(settings.open)) errors.push(`${file}: ${whole} opens ${settings.open}, which is not among its tabs`);
-    if (settings.autoplay && !['true', 'false'].includes(settings.autoplay)) errors.push(`${file}: ${whole} sets autoplay to ${settings.autoplay}, not true or false`);
+    for (const problem of tryOptions(options).problems) errors.push(`${file}: ${whole} ${problem}`);
   }
   for (const [whole] of body.matchAll(/\{\{try:[^}]*\}\}/g))
     if (!/^\{\{try:[\w-]+(?:\s+[a-z]+=[\w,]+)*\s*\}\}$/.test(whole)) errors.push(`${file}: ${whole} is not written as {{try:<example> key=value}}`);
