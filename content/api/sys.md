@@ -25,9 +25,9 @@ The game runs `_update` at a fixed 60 steps per second (see the [game loop](/lea
 
 ## The console
 
-`print` is the same function as `log`. `warn` and `error` only colour the line: neither stops the game. Lua's own global `error(...)`, like any bug, does stop it, and its message shows here too.
+`print` is the same function as `log`. `warn` and `error` only tint the line, orange or red: neither stops the game. Lua's own global `error(...)`, like any bug, does stop it, and its message shows here too.
 
-![The console column of the editor, with a print, a warning and an error line under the running game](../../api/img/sys-console.png "The console under the Game preview after one print, one warn and one error: the print's three values are joined with tabs, the other two were each built into one string with `..`, and only the colour and the mark at the left tell the three apart.")
+![The console column of the editor, with a print, a warning and an error line under the running game](../../api/img/sys-console.png "The console under the Game preview after one print, one warn and one error: the print's three values are joined with tabs, the other two were each built into one string with `..`, and only the tint and the edge at the left tell the three apart: none for the print, orange and dotted for the warning, red and solid for the error.")
 
 {{api:sys.log}}
 

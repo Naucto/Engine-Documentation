@@ -1,5 +1,5 @@
 name: warn
-description: Writes a warning line to the console, in the warning colour.
+description: Writes a warning line to the console, tinted orange with a dotted edge.
 params:
   ...: One or more values to write.
 returns: null

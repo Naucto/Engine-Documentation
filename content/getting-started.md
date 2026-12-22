@@ -64,7 +64,7 @@ The numbers put the sprite in the middle of the screen: the screen is 320 × 180
 
 ## Step 3: Play
 
-The game screen is in the column at the right of the code, with a small transport bar under it. If that column shows REFERENCE instead, click the ⇄ button on the column's edge to swap the screen back. Press the **▶** button (Play). Your sprite appears on the dark background, and the arrow keys move it.
+The game screen is in the column at the right of the code, with a small transport bar under it. If that column shows HELP instead, click the Help tab on its edge, the square with a book, to bring the screen back. Press the **▶** button (Play). Your sprite appears on the dark background, and the arrow keys move it.
 
 ![The CODE tab with the game screen](img/getting-started-code.png "The CODE tab after ▶: the code of Step 2 on the left, and on the game screen at the top right the sprite drawn in Step 1, with the transport under it.")
 

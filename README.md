@@ -35,7 +35,7 @@ as two players in one session over a line held in the page, on two screens besid
 and `net`, where the reader sets the line's latency and losses and reads `net.state` on both sides.
 The example hosts on H and joins on J from its menu, as the multiplayer tutorials do, and the widget
 presses them for the reader. `bot=pong` (or `tag`, `coin-rush`) plays the screens the reader has not
-clicked. In the editor's DOC pane, which never runs a second game, an example shows as its code under
+clicked. In the editor's Help pane, which never runs a second game, an example shows as its code under
 a link to its page in Learn. Keep an example short and about the page it sits on: it is there to be
 changed. A page runs two game screens at most, an example with `net=true` counting two, which
 `validate` holds it to: each holds a WebGL context for as long as the page is open, and a browser
