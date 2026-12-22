@@ -97,7 +97,7 @@ The Console **stays on its last line** as new ones come in. Scroll up to read an
 
 Help is this documentation, opened inside the editor. The **Help tab**, the square with a book halfway down the edge of the console column, opens and closes it. It is lit while Help is open, and the editor remembers whether it was.
 
-<kbd>F1</kbd> opens Help on the card of the **symbol under the caret**: with the caret anywhere in `gfx.draw_sprite`, that function's card. Pressed again, it closes Help, unless the caret has moved to another function: Help then shows that one. While you play with the keyboard on the game's screen, <kbd>F1</kbd> goes to the game.
+<kbd>F1</kbd> opens Help on the card of the **symbol under the caret**: with the caret anywhere in `gfx.draw_sprite`, that function's card. Pressed again, it closes Help, unless the caret has moved to another function that has a card: Help then shows that one. While you play with the keyboard on the game's screen, <kbd>F1</kbd> goes to the game.
 
 With Help open, <kbd>Ctrl/⌘</kbd>+<kbd>K</kbd> puts the caret in its search box, which lists the first ten hits as you type.
 
