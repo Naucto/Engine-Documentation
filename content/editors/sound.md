@@ -219,7 +219,7 @@ When something is removed, a message says what went and offers **Undo** for a fe
 
 The `?` at the end of each bar lists the shortcuts of that window.
 
-![The shortcuts of the Patterns window](img/sound-help.png "The ? of the Patterns window: every gesture and key of the piano roll.")
+![The shortcuts of the Patterns window](img/sound-help.png "The ? of the Patterns window: the gestures and keys of the piano roll.")
 
 | Key | Does |
 | --- | --- |

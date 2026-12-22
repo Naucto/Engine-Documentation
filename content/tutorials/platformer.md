@@ -62,7 +62,7 @@ Under the SHEET map, in the right column, the **FLAGS** panel shows eight button
 
 The engine ignores flags; your code reads them in Step 3 with [[map.flag]], and what each bit means is your decision.
 
-![The FLAGS panel with button 0 lit](img/platformer-flags.png "The FLAGS panel of sprite 032: button 0 on, the rest off")
+![The FLAGS panel with button 0 lit](../editors/img/art-flags.png "The FLAGS panel: button 0 on, the rest off")
 
 > [!TIP]
 > You can use any sprite indexes you want. Just update the constants at the top of the script to match and enable the same flag bits on the matching tile sprites.
