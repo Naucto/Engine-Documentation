@@ -62,7 +62,7 @@ The screen is `320 x 180` pixels, which is `40` tiles across and `22` and a half
 
 ## Step 3: Walk into walls
 
-Switch to **CODE**. The middle column is the script, `main`; the right column is the game screen with its Play button and the console under it. If the right column shows REFERENCE instead of the game, click ⇄ on its edge to swap back.
+Switch to **CODE**. The middle column is the script, `main`; the right column is the game screen with its Play button and the console under it. If the right column shows HELP instead of the game, click the Help tab on its edge, the square with a book, to close it.
 
 Delete the starter script, and start with the numbers Steps 1 and 2 decided:
 

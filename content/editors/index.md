@@ -17,7 +17,7 @@ A Naucto game is made in one window with six tabs down its left edge. This page 
 In the order of the rail:
 
 - **[GAME](/learn/editors/game)**: the game's details (cover, clip, name, summary, tags), its disk, its inputs, and the Publishing sidebar with the running game, the status, who is in the work session, export and delete.
-- **[CODE](/learn/editors/code)**: the Lua files, the running game beside them, the console and the reference.
+- **[CODE](/learn/editors/code)**: the Lua files, the running game beside them, the console and this documentation in Help.
 - **[ART](/learn/editors/art)**: the sprite sheets, their flags and the palette.
 - **[MAP](/learn/editors/map)**: the tile map, painted with the sprites.
 - **[SOUND](/learn/editors/sound)**: instruments, patterns on a piano roll, sound effects and musics.
@@ -70,7 +70,7 @@ Who is in the session, and the Kick button, are on the [GAME](/learn/editors/gam
 | <kbd>Ctrl/⌘</kbd>+<kbd>Z</kbd> | ART, MAP, SOUND | Undo |
 | <kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | ART, MAP, SOUND | Redo |
 | <kbd>Ctrl/⌘</kbd>+<kbd>Y</kbd> | ART, MAP, SOUND | Redo |
-| <kbd>F1</kbd> | CODE only | The reference, on the symbol under the caret |
-| <kbd>Ctrl/⌘</kbd>+<kbd>K</kbd> | CODE only | Search the reference |
+| <kbd>F1</kbd> | CODE only | Open Help on the symbol under the caret, or close it |
+| <kbd>Ctrl/⌘</kbd>+<kbd>K</kbd> | CODE only | Search in Help, once it is open |
 
 Each tab's own shortcuts are listed on its page.

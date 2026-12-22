@@ -68,9 +68,9 @@ Because the step is fixed, speeds are written per step, not per second: a `speed
 
 ## Stopping, pausing, stepping
 
-An error in `_init`, `_update` or `_draw` halts the game: the screen freezes on the last picture, the Console prints the error and `--- HALTED ---`, and the music stops. [Debugging](/learn/reference/debugging) shows what that looks like; on the page of a published game the screen says so itself, with a Restart button.
+An error in `_init`, `_update` or `_draw` halts the game: the screen freezes on the last picture, the Console prints the error and `Game halted`, and the music stops. [Debugging](/learn/reference/debugging) shows what that looks like; on the page of a published game the screen says so itself, with a Restart button.
 
-The game is also **paused whenever its screen is not shown**: while the browser tab is hidden, and in the editor on every tab but CODE (GAME, ART, MAP, SOUND, NET), unless the screen is popped out into [the floating viewer](/learn/editors/index#the-floating-viewer), a card that follows you from tab to tab. Even popped out, the game pauses when [the reference](/learn/editors/code#the-reference) takes the console's place, which it does in a window narrower than 1602 px. It resumes when the screen is back.
+The game is also **paused whenever its screen is not shown**: while the browser tab is hidden, and in the editor on every tab but CODE (GAME, ART, MAP, SOUND, NET), unless the screen is popped out into [the floating viewer](/learn/editors/index#the-floating-viewer), a card that follows you from tab to tab. Even popped out, the game pauses when [Help](/learn/editors/code#help) takes the console's place, which it does in a window narrower than 1602 px. It resumes when the screen is back.
 
 The transport bar under the screen has **Pause, Step and Restart**. Step runs one step, one `_update` and one `_draw`, pausing the game first if it was running. Restart reloads the tabs and runs `_init` again from scratch. With the Auto switch on, an edit to the code reruns the game while it runs, and after an error once you fix it; a paused game gets the new code and stays paused.
 

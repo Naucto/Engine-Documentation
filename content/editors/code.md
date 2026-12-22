@@ -3,12 +3,12 @@ title: CODE
 slug: editors/code
 section: editors
 order: 2
-description: The CODE tab is where you write the Lua of your game, with the running game and its console beside the editor and the reference one key away.
+description: The CODE tab is where you write the Lua of your game, with the running game and its console beside the editor and this documentation one key away.
 ---
 
 # CODE
 
-The CODE tab is where you write the Lua of your game. The editor takes the middle of the screen, the running game and its console take the column at the right, and the reference opens beside them with <kbd>F1</kbd>. This page describes the three; what the Lua itself has to look like is in [game loop](/learn/concepts/game-loop).
+The CODE tab is where you write the Lua of your game. The editor takes the middle of the screen, the running game and its console take the column at the right, and this documentation opens in Help, with <kbd>F1</kbd>. This page describes the three; what the Lua itself has to look like is in [game loop](/learn/concepts/game-loop).
 
 ![The CODE tab](img/code.png "The CODE tab of a new game after one ▶: the tab strip and the editor in the middle, the running screen at the top right with the transport under it, and the Console showing the game's greeting.")
 
@@ -38,7 +38,7 @@ The magnifier in the tab strip, or <kbd>Ctrl/⌘</kbd>+<kbd>F</kbd>, opens the F
 
 When the game throws, the failing line is **underlined and tinted**, with a mark in the gutter and the message on hover. The status bar shows `1 error`, and the Console tab of the column carries a badge with the count. Fix the line: with the Auto switch of the console column on, as it is by default, the game reruns by itself once the line is fixed, and there is nothing to press.
 
-![A runtime error in the editor](img/code-error.png "A runtime error on line 3 of main: the line is tinted, with a mark in its gutter; the status bar reads 1 ERROR; the Console tab carries the badge and shows the red line that names the tab and the line, then --- HALTED ---.")
+![A runtime error in the editor](img/code-error.png "A runtime error on line 3 of main: the line is tinted, with a mark in its gutter; the status bar reads 1 ERROR; the Console tab carries the badge and shows, tinted red, the message that names the tab and the line, then Game halted.")
 
 ## Tabs
 
@@ -80,29 +80,35 @@ The **gear** opens Controls over the running game, the same panel as Settings �
 
 The **Auto** switch, on by default, reruns the game 400 ms after an edit while it runs, or after an error once you fix it, so the screen shows what you just typed; a paused game is reloaded with the new code and stays paused. Turn it off while a change spans several tabs, or while a netplay session is running, since a rerun ends it.
 
-The pop-out button at the top of the column lifts the screen into [the floating viewer](/learn/editors/index#the-floating-viewer), a card that follows you across the other tabs; **Bring it back** docks it again. While the screen is hidden, because the reference has taken its place or you are on a tab where the viewer is docked, the game is paused, and it resumes when the screen is back.
+The pop-out button at the top of the column lifts the screen into [the floating viewer](/learn/editors/index#the-floating-viewer), a card that follows you across the other tabs; **Bring it back** docks it again. While the screen is hidden, because Help has taken its place or you are on a tab where the viewer is docked, the game is paused, and it resumes when the screen is back.
 
 ## Console and Perf
 
-**Console** is what the game says. `print` and [[sys.log]] write a line prefixed `>`, [[sys.warn]] one prefixed `?`, [[sys.error]] and a runtime error one prefixed `!`, and `--- HALTED ---` closes the list when the game stops on an error. Clear empties it.
+**Console** is what the game says. `print` and [[sys.log]] write a plain line, [[sys.warn]] one tinted orange with a dotted edge, [[sys.error]] and a runtime error one tinted red with a solid edge. When the game stops on an error, `Game halted` closes the list. Clear empties it.
+
+The Console **stays on its last line** as new ones come in. Scroll up to read an earlier one and it holds still; scroll back down and it follows again.
 
 **Perf** is seven readings: `FPS`, `CPU` as a percentage of the step's budget, `FRAME`, the count of steps that [[sys.frame]] returns, `STATE` of the runtime, `PLAYERS` as `n / max` in a netplay session and `—` outside one, `EDITORS`, the number of people editing the project right now, and `SYNC` with the server.
 
 > [!TIP]
 > Print positions and states rather than guessing at them: a `print` in `_update` writes sixty lines a second, so guard it with a condition or a frame count.
 
-## The reference
+## Help
 
-The reference is this documentation, opened inside the editor. <kbd>F1</kbd> opens it on the card of the **symbol under the caret**: with the caret anywhere in `gfx.draw_sprite`, that function's card. Pressing <kbd>F1</kbd> on another symbol later moves the pane there; moving the caret does not. <kbd>Ctrl/⌘</kbd>+<kbd>K</kbd> opens it with the caret in its search box, which lists the first ten hits as you type. The button on the edge of the column opens and closes it as well, and the editor remembers whether it was open.
+Help is this documentation, opened inside the editor. The **Help tab**, the square with a book halfway down the edge of the console column, opens and closes it. It is lit while Help is open, and the editor remembers whether it was.
 
-![The reference pane](img/code-reference-pane.png "The reference pane: the search box, then the tree of the documentation; a page or a card opens in the same place with a back arrow.")
+<kbd>F1</kbd> opens Help on the card of the **symbol under the caret**: with the caret anywhere in `gfx.draw_sprite`, that function's card. Pressed again, it closes Help, unless the caret has moved to another function: Help then shows that one. While you play with the keyboard on the game's screen, <kbd>F1</kbd> goes to the game.
 
-From 1602 px wide the pane sits **beside the console**, and the game keeps running.
+With Help open, <kbd>Ctrl/⌘</kbd>+<kbd>K</kbd> puts the caret in its search box, which lists the first ten hits as you type.
 
-![The reference beside the console](img/code-reference-split.png "In a window 1602 px wide or more, the REFERENCE opens between the code and the console column: its search box and the tree of the documentation, with the game screen and the Console still at the right, here before the first run.")
+![The Help pane](img/code-reference-pane.png "The Help pane: the search box, then the tree of the documentation; a page or a card opens in the same place with a back arrow.")
 
-Narrower, it takes the console's place: the foot of the pane says `Game paused — swap back to resume`, and the same edge button swaps back.
+From 1602 px wide Help sits **beside the console**, and the game keeps running.
 
-![The reference in the console's place](img/code-reference.png "Under 1602 px wide, the reference takes the console's place and the game is paused until you swap back.")
+![Help beside the console](img/code-reference-split.png "In a window 1602 px wide or more, Help opens between the code and the console column: its search box and the tree of the documentation, with the game screen and the Console still at the right, here before the first run.")
+
+Narrower, it takes the console's place: its foot says `Game paused — close Help to resume`, and the Help tab or <kbd>F1</kbd> brings the console back.
+
+![Help in the console's place](img/code-reference.png "Under 1602 px wide, Help takes the console's place, its tab lit on the edge, and the game is paused until you close it.")
 
 A function card, in the pane or on a page that shows one, carries **Insert at cursor**, which types the call at the caret in the editor. With the editor out of view, the call goes to the clipboard instead.
