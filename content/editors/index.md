@@ -71,6 +71,6 @@ Who is in the session, and the Kick button, are on the [GAME](/learn/editors/gam
 | <kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | ART, MAP, SOUND | Redo |
 | <kbd>Ctrl/⌘</kbd>+<kbd>Y</kbd> | ART, MAP, SOUND | Redo |
 | <kbd>F1</kbd> | CODE only | Open Help on the symbol under the caret, or close it |
-| <kbd>Ctrl/⌘</kbd>+<kbd>K</kbd> | CODE only | Search in Help, once it is open |
+| <kbd>Ctrl/⌘</kbd>+<kbd>K</kbd> | CODE only | Open Help on its search |
 
 Each tab's own shortcuts are listed on its page.
