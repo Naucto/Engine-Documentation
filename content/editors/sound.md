@@ -112,6 +112,8 @@ The roll holds 72 pitches, **C1 to B6**, the highest at the top, with a keyboard
 
 The zoom goes from 50 % to 400 %: the two magnifiers double or halve it, the slider sets it, and the percentage sets it back to 100 %. Patterns and SFX each keep their own.
 
+Notes can also be written without a mouse: **Keyboard** in the bar, or <kbd>Tab</kbd> onto the roll, puts a cursor on it. Left and right move it by the snap, up and down by a semitone, <kbd>Space</kbd> places a note there or deletes the one under it, and <kbd>Shift</kbd> with left or right makes that note longer or shorter. <kbd>+</kbd> or <kbd>-</kbd> zooms, <kbd>K</kbd> hides or shows the panel of keys, <kbd>Esc</kbd> leaves. While the cursor is on, Space writes rather than plays.
+
 The keyboard at the left of the roll plays the selected instrument for as long as a key is held, and a drag across the keys is a **glissando**, a slide through every note on the way. It sounds on the fifth voice, so a pattern playing underneath keeps the others.
 
 The **VOICES** lane under the roll shows the five voices, each lit while it sounds, and the oscilloscope in the bar draws the output.
@@ -130,7 +132,7 @@ Lengthening a pattern with END pushes the blocks that follow it on every timelin
 
 BPM, beats per minute, is the pattern's tempo when it plays on its own, from 20 to 240. In a music, the music's tempo is the one that counts.
 
-![The transport](img/sound-transport.png "The pattern bar: the menu, the trash, Play and Stop, Loop, Metronome and its menu.")
+![The transport](img/sound-transport.png "The pattern bar: the menu, the trash, Play and Stop, Loop, Metronome and its menu, and Keyboard.")
 
 Play starts the pattern from wherever the head stands, and becomes Pause while it runs; Pause keeps the head where it was. Stop ends the take and the head goes out. The ruler at the top of the roll places the head: click it, or drag along it, during playback too.
 
@@ -141,13 +143,13 @@ Loop repeats the pattern. **Metronome** ticks on every beat and never writes int
 - **Accent on the first beat**: the first beat of each bar is louder, to keep your place.
 - **One bar count-in**: a bar of clicks before playback starts, to get ready.
 
-Loop and Metronome keep their icons and lose their words when the window is narrower than 900 px.
+Loop, Metronome and Keyboard keep their icons and lose their words when the window is narrower than 900 px.
 
 ## Timeline
 
 A **music** is a row of patterns laid out on a timeline, bar after bar, that the game starts with [[sound.play_music]]. The menu at the head of the Timeline window picks the music, numbered from `00`, and works like the pattern menu: `+` makes one, a row's actions duplicate or remove it, and a click on the chosen one renames it. Removing a music leaves its number empty, and the others keep theirs, so the game's calls still reach them.
 
-![The timeline](img/sound-timeline.png "The Timeline window: the pattern list on the left, the ruler with the loop marks, and the blocks of music 00.")
+![The timeline](img/sound-timeline.png "The Timeline window: the pattern list on the left, the ruler over the tracks, and music 00 with no block on it yet.")
 
 The list on the left holds every pattern. Drag one onto a track and it becomes a **block** where you drop it. A block shows its pattern's number and a small picture of its notes, and lasts as long as the pattern does.
 
@@ -221,7 +223,7 @@ The `?` at the end of each bar lists the shortcuts of that window.
 
 | Key | Does |
 | --- | --- |
-| <kbd>Space</kbd> | Play what is in the active window, or pause it |
+| <kbd>Space</kbd> | Play what is in the active window, or pause it; on the roll's keyboard cursor, place or delete a note |
 | <kbd>Ctrl/⌘</kbd>+<kbd>Z</kbd> | Undo |
 | <kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> or <kbd>Ctrl/⌘</kbd>+<kbd>Y</kbd> | Redo |
 | Right click on a note | Delete it |

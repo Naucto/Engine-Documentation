@@ -41,7 +41,7 @@ The clip then plays in a loop in the block, with its length. Record or Import ag
 
 ### Name, Summary, Description, Tags
 
-The name is 25 characters at most, the summary 50, the description 300 and there are up to 10 tags, typed one at a time with <kbd>Enter</kbd>. The summary is the line under the game on the hub and what search shows for it: **say what it is, not how it was made**. The description is the long version, and Markdown is fine.
+The name is 25 characters at most, the summary 50, the description 300 and there are up to 10 tags, typed one at a time with <kbd>Enter</kbd>. The summary is the line under the game on its hub card and what search shows for it: **say what it is, not how it was made**. The description is the long version, shown as written.
 
 > [!IMPORTANT]
 > A game needs a name and one line of summary before it can be published.
@@ -176,17 +176,17 @@ The chip opens the versions popover: one list, **newest first**, where named ver
 
 ### Save a version
 
-The save icon at the head of the popover opens **Save a version**. Autosaves come and go; a name stays until you delete it.
+The save icon at the head of the popover opens **Save a version**. Past the version limit, the oldest autosaves go first, then the oldest named version; each release that changes the game adds one, named `release 1`, `release 2` and on.
 
-![Save a version](img/game-save-version.png "Save a version: the name, and how many named versions the game may hold.")
+![Save a version](img/game-save-version.png "Save a version: the name, and how many versions the game may hold.")
 
-The name is 32 characters at most. The field says `N of M named versions`, the server's own cap. **Reusing a name overwrites that version** with the game as it is now, and does not count against the cap; at the cap, the way to save is to reuse a name or to delete one first.
+The name is 32 characters at most. The field says `N of M versions`: autosaves and named versions together, against the server's one cap. **Reusing a name overwrites that version** with the game as it is now and takes no new room. A new name at the cap makes room, and once a single autosave is left the dialog names the version it may let go.
 
 ## Publish
 
 PUBLISH opens the Publish dialog. Publishing puts the current save on the hub, as the game people play; what you save after that stays yours until you publish again. The dialog lists what a release allows: people can play it from the hub and your profile, like it, and **remix it into a game of their own**, with a line back to yours.
 
-Under that, the same Game size gauge. The ceiling is **1 MB of what the game holds** (code, art, maps, sound), and it is checked when publishing: over it the notice says by how much and the button is disabled, while everything else still saves and the game still runs. The file a game is saved in can also outgrow what the server publishes while the game is within its 1 MB: art takes far more room there than in the game, painting over it adds more, and deleting a sheet you no longer use brings it back down. The dialog then says so and blocks publishing the same way. Before the first release the buttons are Not yet and Publish; once published, Unpublish and Update release. Each release also leaves a version named `published` in the history, so the state people are playing is always something you can go back to.
+Under that, the same Game size gauge. The ceiling is **1 MB of what the game holds** (code, art, maps, sound), and it is checked when publishing: over it the notice says by how much and the button is disabled, while everything else still saves and the game still runs. The file a game is saved in can also outgrow what the server publishes while the game is within its 1 MB: art takes far more room there than in the game, painting over it adds more, and deleting a sheet you no longer use brings it back down. The dialog then says so and blocks publishing the same way. Before the first release the buttons are Not yet and Publish; once published, Unpublish and Update release. Each release that changes the game also leaves a named version, `release 1`, `release 2` and on, holding what went out, so the state people are playing is something you can go back to.
 
 ![The Publish dialog](img/game-publish.png "Publish, before the first release: what a release allows, the size gauge, Not yet and Publish.")
 
