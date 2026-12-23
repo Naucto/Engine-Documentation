@@ -99,7 +99,7 @@ Help is this documentation, opened inside the editor. The **Help tab**, the squa
 
 <kbd>F1</kbd> opens Help on the card of the **symbol under the caret**: with the caret anywhere in `gfx.draw_sprite`, that function's card. Pressed again, it closes Help, unless the caret has moved to another function that has a card: Help then shows that one. While you play with the keyboard on the game's screen, <kbd>F1</kbd> goes to the game.
 
-With Help open, <kbd>Ctrl/⌘</kbd>+<kbd>K</kbd> puts the caret in its search box, which lists the first ten hits as you type.
+<kbd>Ctrl/⌘</kbd>+<kbd>K</kbd> opens Help with the caret in its search box, which lists the first ten hits as you type.
 
 ![The Help pane](img/code-reference-pane.png "The Help pane: the search box, then the tree of the documentation; a page or a card opens in the same place with a back arrow.")
 
