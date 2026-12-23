@@ -18,7 +18,7 @@ A new game has one sheet of **128 × 128 pixels**, cut into cells of 8 × 8. Eac
 
 A sheet and a **tileset** are the same thing: the header here and the MAP tab, which stamps its tiles from a sheet, call it a tileset.
 
-The canvas in the middle shows the whole sheet. The gold outline on it is the **region**: the cells you are working on, and what the FLAGS panel writes to. The header names the sheet (`Tileset #1`), then the region's size in cells when it is bigger than one, then its size in pixels. PREVIEW, at the bottom right of the canvas, shows the region at its real size, and under it `SPRITE 001` is the number of the region's first cell.
+The canvas in the middle shows the whole sheet. The gold outline on it is the **region**: the cells you are working on, and what the FLAGS panel writes to. The header names the sheet (`Tileset #1`), then the region's size in cells when it is bigger than one, then its size in pixels; a narrow window cuts them short. PREVIEW, at the bottom right of the canvas, shows the region at its real size, and under it `SPRITE 001` is the number of the region's first cell.
 
 At the bottom left, `X 000 Y 000 · COL 00` follows the pointer: the sheet pixel under it and the colour it holds.
 
@@ -63,6 +63,17 @@ Eight tools, each with a one-letter key. Pick a colour in the PALETTE panel, the
 | Move   | <kbd>M</kbd>   | Drags the selection; with nothing selected, the region while Lock or Crop is on, and the whole sheet otherwise |
 
 Whatever the tool, the **right button paints colour 0**, which is how you erase: colour 0 is the transparent one when the sprite is drawn.
+
+### From the keyboard
+
+The canvas can be drawn on without a mouse. Press **Keyboard** in the header, the button with a small keyboard, or reach the canvas with <kbd>Tab</kbd>, and a cursor appears on it with a panel of its keys in a corner; the panel moves to another corner when the cursor goes under it.
+
+- The arrows move the cursor a pixel at a time; <kbd>Shift</kbd> with an arrow jumps to the start of the next 8 × 8 tile.
+- <kbd>Space</kbd> is the mouse button for the tool in hand: held while the cursor moves, the Pen draws a line, Rect draws its rectangle, Select drags its selection. The tool letters above still change the tool.
+- **<kbd>T</kbd> opens the palette beside the cursor**: the arrows choose the colour, <kbd>Enter</kbd> keeps it and <kbd>Esc</kbd> puts back the one you had, with the cursor where you left it.
+- <kbd>+</kbd> or <kbd>-</kbd> zooms, <kbd>K</kbd> hides or shows the panel, and <kbd>Esc</kbd> gives the focus back to the Keyboard button.
+
+Each move of the cursor is read out by a screen reader, with the colour under it. A click on the canvas goes back to drawing with the mouse.
 
 ## Selection and clipboard
 

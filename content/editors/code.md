@@ -20,7 +20,7 @@ Change `rings` or `width` in the example below. With the **Auto** switch on, the
 
 ## The editor
 
-The editor is set up for Lua. Brackets and quotes close themselves, the matching bracket lights up, every other occurrence of the selected word is highlighted, and <kbd>Tab</kbd> indents by **two spaces**. The status bar at the foot reads `LN 12 · COL 4`, then `SPACES 2`.
+The editor is set up for Lua. Brackets and quotes close themselves, the matching bracket lights up, every other occurrence of the selected word is highlighted, and <kbd>Tab</kbd> indents by **two spaces**. To leave the editor from the keyboard, press <kbd>Esc</kbd>, then <kbd>Tab</kbd> or <kbd>Shift</kbd>+<kbd>Tab</kbd>. The status bar at the foot reads `LN 12 · COL 4`, then `SPACES 2`.
 
 Typing the name of an API function offers completions; resting the pointer on one shows its card; inside its parentheses, a signature help names the argument you are on. That help also knows the **functions your own tabs declare**, whichever tab they are written in.
 
