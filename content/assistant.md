@@ -72,6 +72,8 @@ Leave out any token or header: the client signs in by itself, as long as it supp
 
 When the client signs in, your browser opens on Naucto with the name of the assistant asking for access. Sign in to Naucto if needed, check the name, and choose **Connect**. The page then sends you back to the assistant, which keeps the sign-in and renews it on its own.
 
+Connect first asks for your password, or for the Google, GitHub or Microsoft account you sign in with, unless you gave it in the last 15 minutes.
+
 If the client shows a short code instead of opening the browser, go to [Settings > Assistants](/settings/assistant) and type it with **Enter a code**.
 
 ## Working with the assistant
@@ -88,4 +90,4 @@ Accept or reject each change, or a whole file, sheet or pattern at once, then ch
 
 ## Disconnecting
 
-[Settings > Assistants](/settings/assistant) lists every connected assistant and when it was last used. **Disconnect** removes its access at once. Its copies of your games stay until it connects again, and nothing it made enters a game unless you apply it.
+[Settings > Assistants](/settings/assistant) lists every connected assistant and when it was last used. **Disconnect** removes its access at once. With two assistants or more, Disconnect all does the same for all of them. An assistant's copies of your games stay until it connects again, and nothing it made enters a game unless you apply it.
