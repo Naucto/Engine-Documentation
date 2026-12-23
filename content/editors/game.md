@@ -154,7 +154,7 @@ None, Ads or Paid, with a Price field for Paid. Paid games are not charged yet; 
 
 ### In session
 
-Everyone connected to the game right now, counted in the chip, with `You` on your own row. Under the list, `Invite by name` searches for a person and adds them as a collaborator, the same thing the SHARE dialog does.
+Everyone connected to the game right now, counted in the chip, with `You` on your own row. Under the list, the game's creator has `Invite by name`, which searches for a person and adds them as a collaborator, the same thing the SHARE dialog does.
 
 ### Lineage
 
