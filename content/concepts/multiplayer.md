@@ -100,7 +100,7 @@ Points that deserve care:
 
 ## Opened on a session
 
-A player does not always arrive through your menu. The hub's Join, a friend's open slot and an invitation all open the game's page **on a session**: the page names it above the screen, and [[net.invite]] hands it to the game as a table with its `title`, its `host`, `players` and `max_players`, or `nil` when the game was opened on its own.
+A player does not always arrive through your menu. The hub's Join, a friend's open slot and an invitation all open the game's page **on a session**: the page starts the game once it knows the session, and [[net.invite]] hands it to the game as a table with its `title`, its `host`, `players` and `max_players`, or `nil` when the game was opened on its own.
 
 Check it in `_init`, and join at once instead of showing the menu. `net.join` then enters that session without its dialog:
 
@@ -126,7 +126,7 @@ The invite lasts as long as the visit. A restart finds it again, so the game goe
 
 The NET tab is also the test bench. Once your game has called `net.host`, **Spawn a second client** in the DEBUG drawer of its SESSION column opens a second copy of the game as a small screen inside that drawer, on this machine, playing under an id of its own. That copy is opened on your session, as an invited player's is, and starts at `_init` like any run. A game that joins from `_init` when `net.invite()` answers is in at once; any other has to reach `net.join()` through its own menu: click its screen to give it the keyboard, then press the key your menu uses to join. The drawer says `Waiting for this client to call net.join()` until then.
 
-Latency and Loss sliders degrade that client's outgoing traffic, and Route says whether the session is direct or relayed; the RULES table shows, beside the Read and Write of every path, what the session holds there and who owns it. Force a relay refuses the direct path for the next session, to measure what a relayed game costs.
+Latency and Loss sliders degrade that client's outgoing traffic (a lost message is sent again and arrives late, still in order, as on a real connection), and Route says whether the session is direct or relayed; the RULES table shows, beside the Read and Write of every path, what the session holds there and who owns it. Force a relay refuses the direct path for the next session, to measure what a relayed game costs.
 
 Two things to do first, because you leave the CODE tab to use the rig:
 

@@ -9,4 +9,9 @@ order:
   - get_mouse_pos
   - mouse_pressed
   - mouse_down
+  - mouse_up
+  - get_mouse_delta
+  - mouse_wheel
+  - capture_mouse
+  - mouse_captured
   - players

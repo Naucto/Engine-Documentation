@@ -132,7 +132,7 @@ Lengthening a pattern with END pushes the blocks that follow it on every timelin
 
 BPM, beats per minute, is the pattern's tempo when it plays on its own, from 20 to 240. In a music, the music's tempo is the one that counts.
 
-![The transport](img/sound-transport.png "The pattern bar: the menu, the trash, Play and Stop, Loop, Metronome and its menu.")
+![The transport](img/sound-transport.png "The pattern bar: the menu, the trash, Play and Stop, Loop, Metronome and its menu, and Keyboard.")
 
 Play starts the pattern from wherever the head stands, and becomes Pause while it runs; Pause keeps the head where it was. Stop ends the take and the head goes out. The ruler at the top of the roll places the head: click it, or drag along it, during playback too.
 
@@ -143,13 +143,13 @@ Loop repeats the pattern. **Metronome** ticks on every beat and never writes int
 - **Accent on the first beat**: the first beat of each bar is louder, to keep your place.
 - **One bar count-in**: a bar of clicks before playback starts, to get ready.
 
-Loop and Metronome keep their icons and lose their words when the window is narrower than 900 px.
+Loop, Metronome and Keyboard keep their icons and lose their words when the window is narrower than 900 px.
 
 ## Timeline
 
 A **music** is a row of patterns laid out on a timeline, bar after bar, that the game starts with [[sound.play_music]]. The menu at the head of the Timeline window picks the music, numbered from `00`, and works like the pattern menu: `+` makes one, a row's actions duplicate or remove it, and a click on the chosen one renames it. Removing a music leaves its number empty, and the others keep theirs, so the game's calls still reach them.
 
-![The timeline](img/sound-timeline.png "The Timeline window: the pattern list on the left, the ruler with the loop marks, and the blocks of music 00.")
+![The timeline](img/sound-timeline.png "The Timeline window: the pattern list on the left, the ruler over the tracks, and music 00 with no block on it yet.")
 
 The list on the left holds every pattern. Drag one onto a track and it becomes a **block** where you drop it. A block shows its pattern's number and a small picture of its notes, and lasts as long as the pattern does.
 
@@ -195,6 +195,10 @@ end
 
 `"a"` there is the **action**, not the key A: in a new game it is <kbd>X</kbd> or <kbd>Space</kbd> on the keyboard, and the A button of a gamepad (see [input](/learn/api/input#actions)).
 
+The game below plays sound effect 0 when you click its screen and press <kbd>X</kbd>. Move its notes on the roll, or add one, and the **next press plays the new version**. The play button over the roll plays it without the game.
+
+{{try:chirp tabs=sound,code open=sound}}
+
 A sound effect takes the first free voice of the five. When none is free it takes one from the music, oldest first, so the music keeps playing on the others. While a music that gives the sound effects voices of their own plays, a sound effect uses those, then the voices no track was given, and never a voice a track was given (see [Tracks and voices](#tracks-and-voices)).
 
 ## Working together
@@ -215,7 +219,7 @@ When something is removed, a message says what went and offers **Undo** for a fe
 
 The `?` at the end of each bar lists the shortcuts of that window.
 
-![The shortcuts of the Patterns window](img/sound-help.png "The ? of the Patterns window: every gesture and key of the piano roll.")
+![The shortcuts of the Patterns window](img/sound-help.png "The ? of the Patterns window: the gestures and keys of the piano roll.")
 
 | Key | Does |
 | --- | --- |

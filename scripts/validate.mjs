@@ -5,7 +5,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 
 import { parse } from 'yaml';
 
-import { engineApiPath, fullName, loadApi, readEngineApi, withEngine } from './api.mjs';
+import { engineApiPath, fullName, loadApi, readEngineApi, TRY_PER_PAGE, TRY_RE, tryOptions, withEngine } from './api.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const errors = [];
@@ -299,6 +299,32 @@ async function checkScenes() {
   }
 }
 
+/**
+ * The games a page runs, `{{try:<example> tabs=… open=… autoplay=… net=… bot=…}}`: a folder beside the page
+ * with its `main.lua` and, if it holds more than code, an `assets.json` that parses, options the
+ * mini editor takes, and no more of them on a page than a browser has WebGL contexts to spare.
+ */
+async function checkExamples(file, body) {
+  const examples = [...body.matchAll(TRY_RE)];
+  const screens = examples.reduce((count, [, , options]) => count + (tryOptions(options).net ? 2 : 1), 0);
+  if (screens > TRY_PER_PAGE)
+    errors.push(`${file}: runs ${screens} game screens; a page runs at most ${TRY_PER_PAGE}, each holding a WebGL context, two for net=true`);
+  for (const [whole, name, options] of examples) {
+    const dir = resolve(dirname(file), name);
+    if (!(await exists(resolve(dir, 'main.lua')))) errors.push(`${file}: ${whole} has no ${name}/main.lua`);
+    if (await exists(resolve(dir, 'assets.json'))) {
+      try {
+        JSON.parse(await readFile(resolve(dir, 'assets.json'), 'utf8'));
+      } catch (e) {
+        errors.push(`${file}: ${name}/assets.json does not parse: ${e.message}`);
+      }
+    }
+    for (const problem of tryOptions(options).problems) errors.push(`${file}: ${whole} ${problem}`);
+  }
+  for (const [whole] of body.matchAll(/\{\{try:[^}]*\}\}/g))
+    if (!/^\{\{try:[\w-]+(?:\s+[a-z]+=[\w,-]+)*\s*\}\}$/.test(whole)) errors.push(`${file}: ${whole} is not written as {{try:<example> key=value}}`);
+}
+
 await checkScenes();
 
 for (const { file, body, offset, meta } of pages) {
@@ -325,6 +351,7 @@ for (const { file, body, offset, meta } of pages) {
   for (const [, ref] of body.matchAll(/\[\[([a-z][a-z0-9]*\.[a-z_][a-z0-9_]*)\]\]/g)) if (!known.has(ref)) errors.push(`${file}: unknown api ref [[${ref}]]`);
   for (const [, ref] of body.matchAll(/\{\{api:([a-z_][a-z0-9_]*(?:\.[a-z_][a-z0-9_]*)?)\}\}/g)) if (!known.has(ref)) errors.push(`${file}: unknown api card {{api:${ref}}}`);
   for (const [, target] of body.matchAll(/\]\(\/learn\/([^)#]+)/g)) if (!slugs.has(target)) errors.push(`${file}: broken link /learn/${target}`);
+  await checkExamples(file, body);
 }
 
 for (const dir of ['content', 'api'])

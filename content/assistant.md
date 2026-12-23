@@ -82,7 +82,7 @@ Ask for what you want in plain words, such as "add a title screen" or "make the 
 
 ## Reviewing its changes
 
-Open the game in the editor and turn on **Diff** in the header, then compare from your current project to **AI changes**. Every change the assistant made is marked in the tab it belongs to: code, sprites, maps, sound.
+Open the game in the editor, turn on **Diff** in the header and choose **AI changes** under **Compare with**. Every change the assistant made is marked in the tab it belongs to: code, sprites, maps, sound.
 
 Accept or reject each change, or a whole file, sheet or pattern at once, then choose **Apply**. Only the changes you accepted are written into the game. If you edited the same thing meanwhile, the change is marked as a conflict so you can decide which one stays.
 

@@ -14,19 +14,27 @@ The GAME tab is what the game is, what it looks like on a shelf and what plays i
 
 ## Details
 
-The cover and the clip are two blocks of one shape, and both are taken from **the game running in the sidebar**. The words the game is listed under stand beside them.
+The cover and the clip are two blocks of **the shape of a disk's label**, 5:4, and each shows only what a shelf will show. The words the game is listed under stand beside them.
 
 ### Cover
 
-The cover is the game's picture everywhere it is listed, at **320 × 180**. Grab frame takes the frame that is on screen in the sidebar right now, so the game has to have run; Upload takes an image file, and you can also drop one on the cover.
+The cover is the game's picture everywhere it is listed, stored at **450 × 360**. Grab frame takes the frame that is on screen in the sidebar right now, so the game has to have run. Upload takes a PNG, a JPEG, a GIF or a WebP, and you can also drop one on the cover.
+
+Either one opens Frame the cover: the whole picture, the 5:4 window that is kept drawn over it, and the disk beside it showing the result. **Drag the window to choose what is kept**, or move it with the arrow keys, ten pixels at a time with <kbd>Shift</kbd>. The strip at its foot is dithered: a shelf lays the author and the counts over it. Centre puts the window back in the middle, and Save cover keeps it.
+
+![Framing the cover](img/game-frame.png "Frame the cover: a grab of the game with the window moved to its left edge, the strip the author's band covers dithered, and the disk showing the cut.")
+
+A grab is cut at twice the game's pixels, so **every pixel stays a hard square**. Only the cut is kept: to frame the cover again, grab or upload it again. A file that is not one of the four formats is turned down under the block, and so is a cover the server does not take.
 
 ### Clip
 
-Record captures the running game as it is drawn: 320 × 180, no sound, **25 seconds at most**. Stop ends it early, and what was captured so far is the clip. While it records, the sidebar's screen is framed in red with the count, and the block shows the same picture with the time left.
+Record captures the running game as it is drawn, framed like the cover: 450 × 360, no sound, **25 seconds at most**. While it records, the block shows the whole screen with the window on it, and the window can be dragged while it runs. Stop ends it early, and what was captured so far is the clip. The sidebar's screen is framed in red with the count meanwhile.
 
-![The clip while it records](img/game-clip.png "A clip two seconds in: REC and the count on the sidebar's screen, the same picture in the Clip block with Stop and the time left.")
+![The clip while it records](img/game-clip.png "A clip two seconds in: REC and the count on the sidebar's screen, the whole screen in the Clip block with the window that is kept, Stop and the time left.")
 
-The clip then plays in a loop in the block, with its length. Record again replaces it and Delete removes it, after asking. On the hub it plays over the cover of a disk that is reached.
+Import brings a WebM or an MP4 video in instead, and so does a video dropped on the block. It opens Frame the clip, the same as the cover's. A video longer than 25 seconds also offers **Starts at, where the 25 seconds kept begin**. Frame and save then plays the video through once, unseen, to make the clip, so it takes as long as the stretch it keeps: the block shows Framing with how far it is. A video this browser cannot read is turned down under the block.
+
+The clip then plays in a loop in the block, with its length. Record or Import again replaces it and Delete removes it, after asking. On the hub it plays over the cover of a disk that is reached.
 
 > [!IMPORTANT]
 > Only a running game can be recorded. Pausing it, or an error that halts it, **ends the recording there**; a game that is idle, paused or halted says so under the block instead of recording.
@@ -154,7 +162,7 @@ Where the game comes from: Forked from, with the parent and its creator, and Rem
 
 ### Export and Delete
 
-Export downloads the whole game as one file, `<name>.ncto`, the same bytes a saved version holds. There is no import in the editor: the file is a backup you keep, or something to inspect.
+Export downloads the whole game as one file, `<name>.ncto`, the same bytes a saved version holds. On My games, **Import** beside New game brings such a file back as a new draft, named as the game is; the editor itself imports nothing.
 
 Delete is the creator's only. It asks, **Delete this game?**, then the game and everything in it goes, and it cannot be undone.
 
@@ -164,11 +172,11 @@ The chip at the left of the header names the game and its **newest named version
 
 ![The versions popover](img/game-versions.png "The versions popover: named versions and autosaves in one list, the count, and the size gauge.")
 
-The chip opens the versions popover: one list, **newest first**, where named versions (`v1`, `v2`, numbered from the oldest) and autosaves are mixed. The top row is the game as it is, marked Current until someone edits again. Every other row can be restored, with the arrow, or deleted, with the trash. A restore enters the shared document like any edit, so everyone in the session gets it at once. Under the list, `N named · M autosaves`; under that, the Game size gauge (Sprites, Music, Map, Code) against the 1 MB ceiling.
+The chip opens the versions popover: one list, **newest first**, where named versions (`v1`, `v2`, numbered from the oldest) and autosaves are mixed. The top row is the game as it is, marked Current until someone edits again. Every other row can be restored, with the arrow, or deleted, with the trash. A restore enters the shared document like any edit, so everyone in the session gets it at once. Under the list, `N named · M autosaves`; under that, the Game size gauge: what the game holds, split into Sprites, Music, Map and Code, against the 1 MB ceiling.
 
 ### Save a version
 
-The save icon at the head of the popover opens **Save a version**. Past the version limit, the oldest autosaves go first, then the oldest named version; each release adds one, named `release 1`, `release 2` and on.
+The save icon at the head of the popover opens **Save a version**. Past the version limit, the oldest autosaves go first, then the oldest named version; each release that changes the game adds one, named `release 1`, `release 2` and on.
 
 ![Save a version](img/game-save-version.png "Save a version: the name, and how many versions the game may hold.")
 
@@ -178,7 +186,7 @@ The name is 32 characters at most. The field says `N of M versions`: autosaves a
 
 PUBLISH opens the Publish dialog. Publishing puts the current save on the hub, as the game people play; what you save after that stays yours until you publish again. The dialog lists what a release allows: people can play it from the hub and your profile, like it, and **remix it into a game of their own**, with a line back to yours.
 
-Under that, the same Game size gauge. Over 1 MB the notice says by how much and the button is disabled: everything else still saves, and the game still runs. Before the first release the buttons are Not yet and Publish; once published, Unpublish and Update release. Each release that changes the game also leaves a named version, `release 1`, `release 2` and on, holding what went out, so the state people are playing is something you can go back to.
+Under that, the same Game size gauge. The ceiling is **1 MB of what the game holds** (code, art, maps, sound), and it is checked when publishing: over it the notice says by how much and the button is disabled, while everything else still saves and the game still runs. The file a game is saved in can also outgrow what the server publishes while the game is within its 1 MB: art takes far more room there than in the game, painting over it adds more, and deleting a sheet you no longer use brings it back down. The dialog then says so and blocks publishing the same way. Before the first release the buttons are Not yet and Publish; once published, Unpublish and Update release. Each release that changes the game also leaves a named version, `release 1`, `release 2` and on, holding what went out, so the state people are playing is something you can go back to.
 
 ![The Publish dialog](img/game-publish.png "Publish, before the first release: what a release allows, the size gauge, Not yet and Publish.")
 
@@ -190,4 +198,4 @@ SHARE opens the collaborators dialog. Collaborators can edit everything in real 
 
 ![The Share dialog](img/game-share.png "Share: who the game belongs to, and inviting someone by name.")
 
-The list is everyone the game belongs to, with CREATOR on the creator's row and a dot on the people who are connected right now. **Only the creator can add or remove collaborators**: for them, `Invite someone by name…` searches by username and Remove takes someone off; everyone else sees the list and the sentence that says so.
+The list is everyone the game belongs to, with CREATOR on the creator's row. Someone connected right now wears a tag in their colour that names the tab they are on, GAME here; a long list scrolls inside its frame. **Only the creator can add or remove collaborators**: for them, `Invite someone by name…` searches by username and Remove takes someone off; everyone else sees the list and the sentence that says so.

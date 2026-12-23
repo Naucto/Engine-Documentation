@@ -26,6 +26,42 @@ async function* namespaceDirs(dir) {
 }
 
 /**
+ * `{{try:<example> tabs=… open=… autoplay=… net=… bot=…}}`: a game a page runs in a mini editor, from a folder
+ * beside it holding its `main.lua` and, for the rest of the game, an `assets.json`. With `net=true`
+ * it runs twice, as two players in one session, in the two-screen mini editor, whose tabs are its
+ * own: `code` and `net`.
+ */
+export const TRY_RE = /\{\{try:([\w-]+)((?:\s+[a-z]+=[\w,-]+)*)\s*\}\}/g;
+const TRY_TABS = ['code', 'art', 'map', 'sound'];
+/** What plays the players a reader leaves alone, by the tutorial it knows (the app holds them). */
+export const TRY_BOTS = ['pong', 'tag', 'coin-rush'];
+/** At most this many game screens on a page, an example with `net` counting two: each holds a WebGL context while the page is open. */
+export const TRY_PER_PAGE = 2;
+
+/**
+ * The options of one `{{try:}}` as the mini editor takes them, and what is wrong with them: the
+ * build shows only one with no `problems`, and `validate` lists them. `bot` names one the app holds.
+ */
+export function tryOptions(options) {
+  const settings = Object.fromEntries([...options.matchAll(/([a-z]+)=([\w,-]+)/g)].map(([, key, value]) => [key, value]));
+  const net = settings.net === 'true';
+  const problems = [];
+  for (const key of Object.keys(settings))
+    if (!['tabs', 'open', 'autoplay', 'net', 'bot'].includes(key)) problems.push(`sets ${key}, which a mini editor does not take`);
+  for (const key of ['autoplay', 'net'])
+    if (settings[key] && !['true', 'false'].includes(settings[key])) problems.push(`sets ${key} to ${settings[key]}, not true or false`);
+  if (net && settings.tabs) problems.push(`sets tabs with net=true, whose tabs are its own, code and net`);
+  if (!net && settings.bot) problems.push('sets bot without net=true: only the players of a session have one');
+  if (settings.bot && !TRY_BOTS.includes(settings.bot)) problems.push(`asks for the ${settings.bot} bot; there are ${TRY_BOTS.join(', ')}`);
+  // A two-screen example's tabs are the widget's own.
+  const tabs = net ? [] : (settings.tabs ?? 'code').split(',');
+  for (const tab of tabs) if (!TRY_TABS.includes(tab)) problems.push(`asks for a ${tab} tab; there are ${TRY_TABS.join(', ')}`);
+  if (net && settings.open) problems.push('sets open with net=true, which opens on its code');
+  else if (settings.open && !tabs.includes(settings.open)) problems.push(`opens ${settings.open}, which is not among its tabs`);
+  return { tabs, open: settings.open ?? null, autoplay: settings.autoplay !== 'false', net, bot: settings.bot ?? null, problems };
+}
+
+/**
  * Every namespace, in the shape a single-file manifest had: its own fields, then `functions` and
  * `values` in the order `_namespace.yaml` gives them (`order:` for functions, `values:` for the
  * rest), each entry carrying the `file` it was read from. `dir` is where the entries live, which a

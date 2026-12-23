@@ -2,6 +2,7 @@
 title: Make it sound
 slug: tutorials/sound
 lua: sound/main.lua
+assets: sound/assets.json
 section: tutorials
 order: 3
 description: Give a game a music that starts with the first frame and a zap on a key press, with an instrument from a preset, two patterns on the timeline of a music, a sound effect and a dozen lines of Lua.
@@ -17,7 +18,7 @@ Each step explains one idea and gives the code it adds, whole: a function is alw
 
 A black screen with four boxes. While the music plays, the box of the current beat lights up and a line says which bar is going by. The `a` action (<kbd>X</kbd>) zaps; `pause` (<kbd>Enter</kbd>) fades the music out, and again brings it back.
 
-**Copy to new game** at the head of the page installs the code alone: instruments, patterns, the music and the sound effect are not carried over, so the copy runs silent until Steps 1 to 4 are done. A game that asks for a sound it does not have raises no error; it plays nothing.
+If you would rather start from the finished game, **Copy to new game** at the head of the page installs the code, the instruments, the two patterns, the music and the sound effect together.
 
 ## Step 1: An instrument from a preset
 

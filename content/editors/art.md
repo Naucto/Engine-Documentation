@@ -18,7 +18,7 @@ A new game has one sheet of **128 × 128 pixels**, cut into cells of 8 × 8. Eac
 
 A sheet and a **tileset** are the same thing: the header here and the MAP tab, which stamps its tiles from a sheet, call it a tileset.
 
-The canvas in the middle shows the whole sheet. The gold outline on it is the **region**: the cells you are working on, and what the FLAGS panel writes to. The header names the sheet (`Tileset #1`), then the region's size in cells when it is bigger than one, then its size in pixels. PREVIEW, at the bottom right of the canvas, shows the region at its real size, and under it `SPRITE 001` is the number of the region's first cell.
+The canvas in the middle shows the whole sheet. The gold outline on it is the **region**: the cells you are working on, and what the FLAGS panel writes to. The header names the sheet (`Tileset #1`), then the region's size in cells when it is bigger than one, then its size in pixels; a narrow window cuts them short. PREVIEW, at the bottom right of the canvas, shows the region at its real size, and under it `SPRITE 001` is the number of the region's first cell.
 
 At the bottom left, `X 000 Y 000 · COL 00` follows the pointer: the sheet pixel under it and the colour it holds.
 
@@ -66,7 +66,7 @@ Whatever the tool, the **right button paints colour 0**, which is how you erase:
 
 ### From the keyboard
 
-The canvas can be drawn on without a mouse. Press **Keyboard** in the header, or reach the canvas with <kbd>Tab</kbd>, and a cursor appears on it with a panel of its keys in a corner; the panel moves to another corner when the cursor goes under it.
+The canvas can be drawn on without a mouse. Press **Keyboard** in the header, the button with a small keyboard, or reach the canvas with <kbd>Tab</kbd>, and a cursor appears on it with a panel of its keys in a corner; the panel moves to another corner when the cursor goes under it.
 
 - The arrows move the cursor a pixel at a time; <kbd>Shift</kbd> with an arrow jumps to the start of the next 8 × 8 tile.
 - <kbd>Space</kbd> is the mouse button for the tool in hand: held while the cursor moves, the Pen draws a line, Rect draws its rectangle, Select drags its selection. The tool letters above still change the tool.
@@ -165,3 +165,7 @@ end
 ```
 
 Give the numbers names at the top of a tab (`SPRITE_IDLE = 0`) rather than repeating them, and keep the frames of one animation side by side so a loop can step through them. On a sheet after the first, count from [[gfx.sheet]] instead of a number: `gfx.sheet("fighter") + pose` stays right when a sheet before it is resized or removed. See [[gfx.draw_sprite]] and [[gfx.draw_region]] for every argument.
+
+The ghost below is four cells, sprites 1, 2, 17 and 18, drawn as one block of 2 × 2. Paint on it and the ghost crossing the screen changes **while it moves**: a game reads the sheet on every frame it draws. Its CODE tab holds the few lines that move it.
+
+{{try:ghost tabs=art,code open=art}}

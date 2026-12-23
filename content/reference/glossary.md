@@ -86,7 +86,7 @@ A **sample** is an audio file imported into an instrument whose wave is PCM. It 
 
 ## Autosave
 
-An **autosave** is a write of the game to the server that the editor makes on its own: a few seconds after the edits stop, and every five minutes while they keep coming. Each one is a row in the versions popover; past the cap the oldest go first, and the newest is always kept. See [GAME](/learn/editors/game).
+An **autosave** is a write of the game to the server that the editor makes on its own: a few seconds after the edits stop, and every five minutes while they keep coming. Autosaves made close together share one row in the versions popover; past the cap the oldest go first, and the newest is always kept. See [GAME](/learn/editors/game).
 
 ## Version
 
@@ -94,7 +94,7 @@ A **version** is a snapshot of the whole game in its history. A game keeps as ma
 
 ## Release
 
-A **release** is the state of the game the hub serves, the one people play. Publish makes the first one from the current save, Update release replaces it, and each one that changes the game leaves a named version, `release 1`, `release 2`, in the history. A game needs a name, a one-line summary and less than 1 MB to be released. See [GAME](/learn/editors/game).
+A **release** is the state of the game the hub serves, the one people play. Publish makes the first one from the current save, Update release replaces it, and each one that changes the game leaves a named version, `release 1`, `release 2`, in the history. A game needs a name, a one-line summary and at most 1 MB of code, art, maps and sound to be released. See [GAME](/learn/editors/game).
 
 ## Remix
 

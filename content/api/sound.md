@@ -44,7 +44,7 @@ A music loops unless the code says otherwise, `loop` on [[sound.play_music]] or 
 
 {{api:sound.play_music}}
 
-![The timeline of the SOUND tab](../editors/img/sound-timeline.png "The timeline: the music menu picks the music, 00 here, and its blocks are the patterns sound.play_music(0) plays, bar after bar.")
+![The timeline of the SOUND tab](../tutorials/img/sound-timeline-music.png "The timeline: the music menu picks the music, 00 here, and its blocks are the patterns sound.play_music(0) plays, bar after bar.")
 
 {{api:sound.stop_music}}
 

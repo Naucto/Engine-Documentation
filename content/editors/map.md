@@ -56,7 +56,7 @@ Whatever the tool, the **right button erases**.
 
 ### From the keyboard
 
-As in ART, **Keyboard** in the header, or <kbd>Tab</kbd> onto the map, turns on a cursor and a panel of its keys. The cursor starts in the middle of what is on screen and moves a tile at a time; <kbd>Shift</kbd> with an arrow jumps eight. <kbd>Space</kbd> is the mouse button for the tool in hand, so holding it while moving stamps along the way; <kbd>+</kbd> or <kbd>-</kbd> zooms, <kbd>K</kbd> hides or shows the panel, <kbd>Esc</kbd> leaves. Each move is read out with the tile and its sprite.
+As in ART, **Keyboard** in the header, the button with a small keyboard, or <kbd>Tab</kbd> onto the map, turns on a cursor and a panel of its keys. The cursor starts in the middle of what is on screen, or under the mouse if it is over the map, and moves a tile at a time; <kbd>Shift</kbd> with an arrow jumps eight. <kbd>Space</kbd> is the mouse button for the tool in hand, so holding it while moving stamps along the way; <kbd>+</kbd> or <kbd>-</kbd> zooms, <kbd>K</kbd> hides or shows the panel, <kbd>Esc</kbd> leaves. Each move is read out with the tile and its sprite.
 
 **<kbd>T</kbd> opens the tile picker beside the cursor**, so a tile is chosen without leaving the map: the arrows move the brush over the sheet, <kbd>Shift</kbd> with an arrow makes it bigger or smaller, <kbd>Enter</kbd> keeps it and <kbd>Esc</kbd> puts back the one you had. Either way the cursor is where you left it, ready to stamp.
 
@@ -108,6 +108,10 @@ function _draw()
   gfx.draw_sprite(0, player.x, player.y)
 end
 ```
+
+The level below is a map wider than the screen, scrolled by its camera. Stamp a tile on it, or erase one, and the change shows **the next time it scrolls past**: a running game draws the map as the MAP tab holds it.
+
+{{try:hills tabs=map,code open=map}}
 
 ### Collision
 

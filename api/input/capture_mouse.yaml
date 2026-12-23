@@ -1,0 +1,24 @@
+name: capture_mouse
+description: "Hides the pointer and keeps it in the screen, for a game steered by the mouse's
+  movement; `false` lets it go. The browser grants it only in answer to a click or a key: a request
+  it refuses is kept, and the next click in the screen takes the pointer. The player gets it back
+  with <kbd>Esc</kbd>, and so does a game that pauses, stops or fails: the request is then dropped,
+  and the game asks again."
+params:
+  "on": "`true` to capture, `false` to let go; left out, `true`."
+returns: null
+examples:
+  - |-
+    function _update()
+      if input.mouse_down() and not input.mouse_captured() then
+        input.capture_mouse()
+      end
+    end
+notes:
+  - kind: tip
+    text: Only a running game takes the pointer. Asked in `_init`, or while the game is paused, the
+      capture waits for the first click in the screen once the game runs.
+seeAlso:
+  - input.mouse_captured
+  - input.get_mouse_delta
+since: "2.0"
