@@ -56,7 +56,7 @@ Everyone the game is shared with edits it at the same time, and every change rea
 - their **pointer on the ART canvas, the MAP canvas and the piano roll**, and over the panels they are about to change (FLAGS and PALETTE in ART, the SOUND inspector, the session panels of NET);
 - their caret in CODE, in their colour, with what they select.
 
-Who is in the session, and the Kick button, are on the [GAME](/learn/editors/game) tab.
+The [GAME](/learn/editors/game) tab lists who is in the session.
 
 ## Screen size
 
