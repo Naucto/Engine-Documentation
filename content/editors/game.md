@@ -164,7 +164,7 @@ Where the game comes from: Forked from, with the parent and its creator, and Rem
 
 Export downloads the whole game as one file, `<name>.ncto`, the same bytes a saved version holds. On My games, **Import** beside New game brings such a file back as a new draft, named as the game is; the editor itself imports nothing.
 
-Delete is the creator's only. It asks, **Delete this game?**, then the game and everything in it goes, and it cannot be undone.
+Delete is the creator's only. It asks, **Delete this game?**, and for your password or the outside account you sign in with, unless you gave it in the last 15 minutes. Then the game and everything in it goes, the editor closes on My games, and it cannot be undone.
 
 ## Versions
 
